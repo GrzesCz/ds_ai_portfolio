@@ -24,7 +24,6 @@ npm run preview
 - W `src/data/projects.ts` są nazwy, daty, statusy i kolejność projektów. Pole `placement` przypisuje każdy projekt do jednej sekcji strony głównej. Karuzela, wybrane realizacje i katalog mają rozłączne listy.
 - Każda podstrona w `src/pages/projects/` używa wspólnego układu `ProjectLayout.astro`. Wartość `slug` musi odpowiadać nazwie pliku i wpisowi w danych.
 - W `src/components/art/` są ilustracje SVG. Zrzuty aplikacji w `public/screens/` przedstawiają dane demonstracyjne.
-- W `src/data/inwestycje.json` są fikcyjne kwoty w jednostkach po 100 tys. zł. Komponent `Budget.astro` pokazuje je w mln zł. Po zmianie danych trzeba też zaktualizować osobny projekt w `public/inwestycje-power-bi.zip`.
 - Pliki do pobrania, lokalne fonty i grafika udostępniania 1200 × 630 znajdują się w `public/`.
 
 ## Publikacja
