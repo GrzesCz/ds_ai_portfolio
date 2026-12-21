@@ -1,0 +1,70 @@
+<svg
+  viewBox="0 0 600 440"
+  role="img"
+  aria-label="Dyktowanie wizyty. Ręczny wpis zostaje, a propozycję do drugiego pola sprawdza lekarz."
+>
+  <defs>
+    <linearGradient id="record" x2=".7" y2="1"
+      ><stop stop-color="#4f3026"></stop><stop offset="1" stop-color="#161518"></stop></linearGradient
+    >
+    <linearGradient id="mic"
+      ><stop stop-color="#964429"></stop><stop offset=".32" stop-color="#ffe4c5"></stop><stop
+        offset=".66"
+        stop-color="#ff995e"></stop><stop offset="1" stop-color="#b35b34"></stop></linearGradient
+    >
+    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"
+      ><circle cx="3" cy="3" r="1.8" fill="#341b14"></circle></pattern
+    >
+  </defs>
+  <g transform="rotate(5 345 229)" stroke-linejoin="round">
+    <rect x="148" y="46" width="393" height="349" rx="22" fill="#221b1d" stroke="#985c41"></rect>
+    <rect
+      x="140"
+      y="34"
+      width="393"
+      height="349"
+      rx="22"
+      fill="url(#record)"
+      stroke="#ffb687"
+      stroke-width="2"></rect>
+    <g fill="#fff5ed" font-size="24" font-weight="650">
+      <text x="202" y="85">Karta wizyty</text>
+      <path d="M202 109H490M202 207H490" stroke="#94644f"></path>
+      <text x="203" y="145" font-size="19" fill="#ffc097">Wpis lekarza</text>
+      <text x="203" y="181">Dobór okularów</text>
+      <path
+        d="M464 158v-8a8 8 0 0 1 16 0v8M459 158h26v21h-26Z"
+        fill="none"
+        stroke="#ffb989"
+        stroke-width="3"></path>
+      <text x="203" y="246" font-size="19" fill="#ffc097">Propozycja AI</text>
+      <g fill="#ffb580"
+        >{
+          Array.from({ length: 42 }, (_, i) => {
+            const a = 4 + Math.pow(Math.sin(i * 0.27), 2) * (7 + Math.sin(i * 3.6) * 11 + 10);
+            return <rect x={203 + 6.6 * i} y={283 - a} rx="2" width="3.8" height={a * 2} />;
+          })
+        }</g
+      >
+      <text x="202" y="350" font-size="20">Do sprawdzenia</text><path
+        d="M456 337l10 10 21-24"
+        stroke="#ffb27b"
+        stroke-width="4"
+        fill="none"></path>
+    </g></g
+  >
+  <g transform="rotate(-13 110 223)">
+    <path d="M110 286v71m-47 3h94" fill="none" stroke="url(#mic)" stroke-linecap="round" stroke-width="14"
+    ></path>
+    <path
+      d="M49 190v39a61 61 0 0 0 122 0v-39"
+      fill="#1e1717"
+      stroke="url(#mic)"
+      stroke-width="10"
+      stroke-linecap="round"></path>
+    <rect x="67" y="92" width="86" height="170" rx="43" fill="url(#mic)" stroke="#ffdbaa" stroke-width="2"
+    ></rect>
+    <rect x="73" y="99" width="74" height="121" rx="37" fill="url(#mesh)"></rect>
+    <circle cx="110" cy="239" r="7" fill="#391f16"></circle>
+  </g>
+</svg>

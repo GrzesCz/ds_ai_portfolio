@@ -1,30 +1,25 @@
 ---
+import Evidence from '../../components/Evidence.astro';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Flyer.astro';
 const project = {
-  title: 'FlyerEngine',
+  slug: 'flyer-engine' as const,
   first: 'Flyer',
   last: 'Engine',
-  status: 'Handel · produkcja',
   lead: 'Ceny z systemu sklepu trafiają do gotowej gazetki. Operator układa produkty, a FlyerEngine przygotowuje broszurę i plakaty A3.',
   problem:
     'Co dwa tygodnie grafik przepisywał dziesiątki cen do programu graficznego. Przy zmianie ceny musiał ponownie otworzyć projekt i odszukać właściwy produkt.',
   solution:
     'Zaprojektowałem import cen z arkuszy oraz systemu sklepu. Zdjęcia są przypisane do kodów PLU, więc wracają przy kolejnej promocji. Operator przeciąga produkty w edytorze i sprawdza podgląd.',
   outcome:
-    'System składa strony A4 w arkusze A3 w kolejności druku. Z tych samych danych powstają plakaty. Modele AI pomagają wyciąć tło i przygotować zdjęcia produktów.',
-  next: { slug: 'payslipper', name: 'Employee Payslipper' },
+    'W sklepie, dla którego powstała aplikacja, stały operator składa gazetkę w 10 minut zamiast całego dnia. To czas od otrzymania listy kodów PLU do pliku do druku, gdy produkty mają już zdjęcia w bazie.',
 };
 const completedItems = [
-  'Wystawienie interfejsu REST API w oparciu o framework FastAPI',
-  'Stworzenie nowoczesnego interfejsu użytkownika przy użyciu Reacta i TypeScriptu (Vite)',
-  'Wdrożenie asynchronicznej kolejki zadań (Celery + Redis) do generowania dokumentów w tle',
-  'Zintegrowanie systemu z magazynem obiektowym S3 (MinIO) do przechowywania plików',
-  'Wdrożenie silnika renderującego Playwright oraz impozycji składającej strony A4 w arkusze A3',
-  'Migracja całej architektury na serwer VPS z automatycznym wdrożeniem po zielonym CI',
-  'Implementacja warstwy dostępu do bazy danych PostgreSQL (SQLAlchemy async + Alembic)',
-  'Rozliczanie kosztu wywołań AI w osobnym module, z przeliczeniem na złotówki po kursie NBP',
-  'Opracowanie własnych szablonów (AI Templates) standaryzujących pracę z agentami AI',
+  'REST API w FastAPI i edytor w React oraz TypeScript',
+  'Kolejka zadań Celery z Redis do generowania plików',
+  'Magazyn MinIO na zdjęcia i dokumenty',
+  'Rozliczanie wywołań AI w złotych według kursu NBP',
+  'Automatyczne wdrożenia na VPS po testach w GitHub Actions',
 ];
 
 const features = [
@@ -41,16 +36,14 @@ const techDetails = [
   { name: 'Backend', value: 'Python 3.12+, FastAPI, Celery' },
   { name: 'Baza danych', value: 'PostgreSQL (SQLAlchemy async, psycopg3, Alembic)' },
   { name: 'Architektura', value: 'MinIO (S3), Redis, Docker, Playwright' },
-  { name: 'AI & Code Gen', value: 'Vibe Engineering, Claude Code, Custom Skills' },
-  { name: 'Status', value: 'Wdrożony na VPS (Produkcja)' },
+  { name: 'Obróbka zdjęć', value: 'u2net, Gemini, GPT' },
 ];
 
 const roles = [
-  'Zebrałem wymagania od klienta i zaprojektowałem system: od pobrania cen ze źródła sklepu po plik gotowy do druku',
-  'Zbudowałem warstwę renderującą (Playwright, szablony HTML/CSS) wraz z impozycją broszury w kolejności druku',
-  'Zaimplementowałem asynchroniczny dostęp do PostgreSQL (SQLAlchemy async, psycopg3) i migracje Alembic',
-  'Rozwijałem aplikację w oparciu o testy (TDD) oraz automatyczne wdrażanie kodu (GitHub Actions na VPS)',
-  'Kierowałem pracą agentów AI w trakcie pisania kodu — z własnymi szablonami, bramkami jakości i recenzją każdej zmiany',
+  'Prześledziłem z klientem drogę od cennika do gotowego wydruku',
+  'Zbudowałem edytor układu i moduł składania stron A4 w arkusze A3',
+  'Wdrożyłem PostgreSQL z migracjami Alembic oraz obsługę plików w MinIO',
+  'Przygotowałem testy i proces wdrożenia na VPS. Przy pracy z agentami AI sprawdzam zmiany przed scaleniem',
 ];
 
 const plannedItems = [
@@ -62,4 +55,11 @@ const plannedItems = [
 
 <ProjectLayout {...project} {features} {techDetails} {roles} {completedItems} {plannedItems}>
   <Artwork />
+  <Evidence
+    slot="evidence"
+    src="flyer"
+    title="Jak trafić z cennika do drukarni?"
+    text="API przyjmuje dane z importu. Celery i Redis obsługują zadania w tle. Playwright renderuje strony do PDF, a moduł impozycji rozmieszcza je w kolejności druku. Pliki trafiają do magazynu MinIO."
+    caption="Lista gazetek z terminami promocji i etapem przygotowania."
+  />
 </ProjectLayout>

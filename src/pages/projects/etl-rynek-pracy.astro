@@ -2,45 +2,39 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Jobs.astro';
 const project = {
-  title: 'Rynek pracy',
+  slug: 'etl-rynek-pracy' as const,
   first: 'Rynek',
   last: 'pracy',
-  status: 'Inżynieria danych · GOTOIT',
-  lead: 'Każdego dnia do wspólnej bazy trafiają tysiące ofert pracy. W zespole zbudowaliśmy proces ETL, który udostępnia uporządkowane dane przez API.',
+  lead: 'W projekcie edukacyjnym GOTOIT współtworzyłem proces ETL, który przetwarzał kilka tysięcy ofert pracy dziennie i udostępniał je przez API.',
   problem:
     'Oferty z różnych źródeł nie miały wspólnego formatu. Każdy zespół musiałby samodzielnie pobierać i porządkować ogłoszenia przed analizą.',
   solution:
     'Zadania pobierania danych trafiają do kolejki Redis. Procesy Dramatiq pobierają i przetwarzają oferty w tle. W trakcie projektu mierzyłem i ograniczałem zużycie pamięci tych procesów.',
   outcome:
     'Dane trafiają do PostgreSQL. Zespoły pobierają ujednolicone informacje przez REST API, niezależnie od formatu źródłowych ogłoszeń.',
-  next: { slug: 'fiszki-system', name: 'Fiszki edukacyjne' },
 };
 const features = [
-  'Automatyzacja pobierania i harmonogramowania przetwarzania danych',
-  'Asynchroniczne kolejkowanie zadań zapewniające odporność na przeciążenia',
-  'Standaryzacja i zaawansowane wzbogacanie pobranych informacji',
-  'Udostępnianie przygotowanych danych przez dedykowane REST API',
-  'Optymalizacja wydajności i zarządzanie pamięcią workerów',
-  'Zautomatyzowane wdrażanie aplikacji (CI/CD) w środowisku chmurowym',
+  'Harmonogram pobierania ofert',
+  'Kolejka zadań obsługiwana przez Dramatiq i Redis',
+  'Ujednolicanie danych przed zapisem w PostgreSQL',
+  'Udostępnianie ofert przez REST API',
+  'Testy i wdrażanie aplikacji w GitHub Actions',
 ];
 
 const techDetails = [
   { name: 'Backend & API', value: 'Python, FastAPI' },
   { name: 'Kolejkowanie', value: 'Dramatiq, Redis' },
   { name: 'Baza danych', value: 'PostgreSQL' },
-  { name: 'Infrastruktura', value: 'Digital Ocean, Docker, MinIO' },
+  { name: 'Infrastruktura', value: 'DigitalOcean, Docker, MinIO' },
   { name: 'Zarządzanie projektem', value: 'GitHub, Trello' },
   { name: 'Środowisko', value: 'Chmura publiczna' },
-  { name: 'Status', value: 'Produkcja' },
 ];
 
 const roles = [
-  'Zaimplementowałem moduł pobierania danych z użyciem asynchronicznego kolejkowania',
-  'Wdrożyłem i wielokrotnie aktualizowałem aplikację na Digital Ocean',
-  'Diagnozowałem i rozwiązywałem problemy wydajnościowe (m.in. optymalizacja zużycia RAM przez workerów)',
-  'Testowałem i uruchamiałem system lokalnie przy pomocy Docker i MinIO (emulacja S3)',
-  'Analizowałem i przeglądałem kod zespołu (Code Review)',
-  'Skonfigurowałem przepływy CI/CD (GitHub Actions) do automatycznego wdrażania',
+  'Zbudowałem moduł pobierania ofert z kolejką zadań',
+  'Mierzyłem zużycie pamięci procesów roboczych i ograniczyłem ich zapotrzebowanie na RAM',
+  'Testowałem przepływ danych w Dockerze z MinIO i przeglądałem kod zespołu',
+  'Skonfigurowałem wdrożenia na DigitalOcean przez GitHub Actions',
 ];
 ---
 

@@ -2,10 +2,9 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Kopi.astro';
 const project = {
-  title: 'System KOPI',
+  slug: 'kopi' as const,
   first: 'System',
   last: 'KOPI',
-  status: 'GDDKiA · produkcja',
   lead: 'Kilka departamentów GDDKiA obsługuje w jednym systemie całą drogę wniosku, od złożenia po archiwizację.',
   problem:
     'Papierowa dokumentacja projektowa krążyła między departamentami. Autor wniosku musiał ustalać, kto ma dokumenty i na czyją decyzję czeka.',
@@ -13,7 +12,6 @@ const project = {
     'Zaprojektowałem elektroniczny obieg wniosków. Każdy etap ma przypisaną rolę, a po decyzji system informuje zainteresowane osoby o zmianie statusu.',
   outcome:
     'Użytkownicy widzą historię akceptacji. Mogą wrócić do zamkniętej sprawy przez wyszukiwarkę, bez szukania papierowej teczki.',
-  next: { slug: 'gabinet-okulistyczny', name: 'Gabinet okulistyczny' },
 };
 const features = [
   'Elektroniczny obieg wniosków z wielopoziomową akceptacją',
@@ -30,7 +28,6 @@ const techDetails = [
   { name: 'Frontend', value: 'Bootstrap, CSS, JavaScript' },
   { name: 'Autoryzacja', value: 'JWT + system ról' },
   { name: 'Środowisko', value: 'Wewnętrzna infrastruktura GDDKiA' },
-  { name: 'Status', value: 'Produkcja' },
 ];
 
 const roles = [

@@ -1,11 +1,11 @@
 ---
+import Evidence from '../../components/Evidence.astro';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Timesheet.astro';
 const project = {
-  title: 'Ewidencja pracowników',
+  slug: 'ewidencja-pracownikow' as const,
   first: 'Ewidencja',
   last: 'pracowników',
-  status: 'Kadry · produkcja',
   lead: 'Sześć sklepów, osobne grafiki i wspólna lista płac. System łączy planowanie zmian, rozliczanie godzin i obsługę umów.',
   problem:
     'Zmiany, urlopy i terminy badań były zapisane w różnych miejscach. Przy układaniu grafiku trzeba było ręcznie sprawdzać, czy dana osoba może pracować.',
@@ -13,7 +13,6 @@ const project = {
     'Przy wyborze pracownika aplikacja sprawdza jego nieobecności i pozostałe zmiany w sklepie. W ewidencji można skorygować liczbę przepracowanych godzin.',
   outcome:
     'Kadry korzystają z miesięcznych podsumowań przy naliczaniu wynagrodzeń. System wysyła też e-maile o kończących się umowach, badaniach i szkoleniach BHP.',
-  next: { slug: 'flyer-engine', name: 'FlyerEngine' },
 };
 const features = [
   'Grafiki dla sześciu sklepów i historia zmian',
@@ -28,18 +27,23 @@ const techDetails = [
   { name: 'Baza danych', value: 'MariaDB' },
   { name: 'Frontend', value: 'Bootstrap, CSS, JavaScript' },
   { name: 'Środowisko', value: 'Docker na VPS' },
-  { name: 'Status', value: 'Produkcja' },
 ];
 
 const roles = [
-  'Zaprojektowałem strukturę i logikę relacyjnej bazy danych (MySQL)',
-  'Zaimplementowałem kluczowe moduły: ewidencję czasu pracy, grafiki i listy płac',
-  'Stworzyłem system automatycznych powiadomień mailowych (CRON/harmonogramowanie)',
-  'Zaprojektowałem responsywny frontend aplikacji',
-  'Skonfigurowałem i wdrożyłem gotowy system na zewnętrznym serwerze produkcyjnym',
+  'Powiązałem grafik każdego sklepu z nieobecnościami i historią zatrudnienia',
+  'Zaprogramowałem obliczanie godzin podstawowych, nadgodzin i premii',
+  'Dodałem generowanie dokumentów PDF i przypomnienia o terminach umów, badań i szkoleń BHP',
+  'Przeniosłem aplikację na VPS i skonfigurowałem monitoring błędów',
 ];
 ---
 
 <ProjectLayout {...project} {features} {techDetails} {roles}>
   <Artwork />
+  <Evidence
+    slot="evidence"
+    src="timesheet"
+    title="Jak urlop wpływa na rozliczenie?"
+    text="Grafik i ewidencja mają różne zadania. Grafik określa obsadę zmiany, a ewidencja pozwala skorygować godziny po jej zakończeniu. W przykładzie cztery dni urlopu oznaczają 144 godziny pracy zamiast 176."
+    caption="Tabele miesięcznej ewidencji godzin i nieobecności dla pięciu fikcyjnych osób."
+  />
 </ProjectLayout>

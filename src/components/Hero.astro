@@ -1,4 +1,18 @@
 ---
+import { projectInfo } from '../data/projects';
+const slides = [
+  { ...projectInfo('flyer-engine'), layer: 'flyer', blurb: 'Skład gazetki w 10 minut przy gotowych zdjęciach.' },
+  {
+    ...projectInfo('payslipper'),
+    layer: 'other',
+    blurb: 'Od arkusza do wysyłki pasków płac w kilka minut.',
+  },
+  {
+    ...projectInfo('etl-rynek-pracy'),
+    layer: 'jobs',
+    blurb: 'Kilka tysięcy ofert dziennie w jednym formacie.',
+  },
+].map(({ name, status, slug, blurb, layer }) => ({ name, status, slug, blurb, layer }));
 import Showcase from './art/Showcase.astro';
 ---
 
@@ -7,11 +21,11 @@ import Showcase from './art/Showcase.astro';
     <div class="meta">Data Engineering &nbsp;/&nbsp; BI &nbsp;/&nbsp; AI</div><h1>
       Grzegorz <i>Czopiński<span>.</span></i>
     </h1><p>
-      Łączę dane z wielu źródeł, tworzę raporty Power BI i buduję aplikacje, które automatyzują pracę z
-      dokumentami.
+      Od projektowania dróg do analizy danych. Tworzę raporty Power BI i aplikacje, z których korzystają
+      firmy i instytucje publiczne.
     </p><div class="row">
       <a class="cta" href="#projekty"
-        >Wdrożenia <svg
+        >Projekty <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
@@ -29,22 +43,23 @@ import Showcase from './art/Showcase.astro';
           stroke-width="1.7"
           stroke-linecap="round"
           stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg
-        ></a>
+        ></a
+      >
     </div>
   </div>
-  <div class="showcase">
+  <div class="showcase" data-slides={JSON.stringify(slides)}>
     <div class="legend" aria-live="polite" aria-atomic="true">
       <small
-        ><span id="num">01 / 03</span> &nbsp; · &nbsp; <span id="status">Projekt edukacyjny</span></small
-      ><h2 id="caption" class="projectName">Rynek pracy</h2><p id="blurb">
-        Pobieranie i ujednolicanie ofert pracy.
+        ><span id="num">01 / 03</span> &nbsp; · &nbsp; <span id="status">{slides[0].status}</span></small
+      ><h2 id="caption" class="projectName">{slides[0].name}</h2><p id="blurb">
+        {slides[0].blurb}
       </p>
     </div><div class="art"><Showcase /></div><div class="tools">
       <div class="caseLinks">
-        <a id="openCase" href="/ds_ai_portfolio/projects/etl-rynek-pracy/">Poznaj projekt ↗</a><a
-          hidden
+        <a id="openCase" href="/ds_ai_portfolio/projects/flyer-engine/">Poznaj projekt →</a><a
           id="leaf"
-          href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt ↗</a>
+          href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt →</a
+        >
       </div><div class="controls">
         <button aria-label="Poprzedni projekt" id="prev"
           ><svg
@@ -75,12 +90,13 @@ import Showcase from './art/Showcase.astro';
             stroke-width="1.7"
             stroke-linecap="round"
             stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg
-          ></button>
+          ></button
+        >
       </div>
     </div>
   </div>
 </section>
-<script is:inline>
+<script is:inline type="module">
   const $ = (id) => document.getElementById(id),
     motion = matchMedia('(prefers-reduced-motion: reduce)');
   let mode = 0,
@@ -88,24 +104,7 @@ import Showcase from './art/Showcase.astro';
     visible = false,
     finished = false,
     epoch = 0;
-  const stages = [
-    [
-      'Rynek pracy',
-      ['Oferty', 'Dane źródłowe'],
-      ['Kolejka', 'Redis · Dramatiq'],
-      ['Baza', 'PostgreSQL'],
-      ['REST API', 'FastAPI'],
-    ],
-    [
-      'FlyerEngine',
-      ['Ceny', 'System sklepu'],
-      ['Zadania', 'Celery'],
-      ['Produkty', 'PostgreSQL'],
-      ['Wydruk', 'PDF · A3'],
-    ],
-    ['Paski płac', ['Arkusz', 'Excel'], ['Dane', 'Pandas'], ['Paski', 'Pliki PDF'], ['Wysyłka', 'SMTP']],
-  ];
-
+  const slides = JSON.parse(document.querySelector('.showcase').dataset.slides);
   const root = document.documentElement;
   function refresh() {
     root.classList.toggle('hold', !run || !visible || document.hidden);
@@ -139,61 +138,20 @@ import Showcase from './art/Showcase.astro';
       })
       .catch(() => {});
   }
-  const projects = [
-    ['Rynek pracy', 'Projekt edukacyjny', 'Pobieranie i ujednolicanie ofert pracy.', 'etl-rynek-pracy'],
-    [
-      'FlyerEngine',
-      'Wdrożenie produkcyjne',
-      'Skład gazetek i plakatów z cenami z systemu sklepu.',
-      'flyer-engine',
-    ],
-    [
-      'Employee Payslipper',
-      'Projekt komercyjny',
-      'Tworzenie i wysyłka pasków płac z danych w Excelu.',
-      'payslipper',
-    ],
-  ];
-  function change(k) {
-    mode = (mode + k + 3) % 3;
-    $('flyer').setAttribute('display', mode === 1 ? 'inline' : 'none');
-    $('other').setAttribute('display', mode === 2 ? 'inline' : 'none');
-    $('jobs').setAttribute('display', mode ? 'none' : 'inline');
-    const row = stages[mode];
-    $('outIcon').setAttribute(
-      'd',
-      [
-        'M299 404l-23 16 23 16m42-32 23 16-23 16m-14-42-14 52',
-        'M297 406v-12h46v12M297 434h-12v-28h70v28h-12M297 422h46v24h-46Z',
-        'M286 399h68v42h-68ZM286 399l34 26 34-26',
-      ][mode],
-    );
-    $('database').setAttribute('visibility', mode === 2 ? 'hidden' : 'visible');
-    $('docIcon').setAttribute('visibility', mode === 2 ? 'visible' : 'hidden');
-    const [title, status, blurb, slug] = projects[mode];
-    $('caption').textContent = title;
+  function change(delta) {
+    mode = (mode + delta + slides.length) % slides.length;
+    const { layer, name, slug, blurb, status } = slides[mode];
+    for (const slide of slides)
+      $(slide.layer).setAttribute('display', slide.layer === layer ? 'inline' : 'none');
+    $('caption').textContent = name;
     $('status').textContent = status;
     $('blurb').textContent = blurb;
-    $('leaf').hidden = mode !== 1;
+    $('leaf').hidden = layer !== 'flyer';
     $('openCase').href = '/ds_ai_portfolio/projects/' + slug + '/';
+    $('processTitle').textContent = name + '. ' + blurb;
+    $('num').textContent =
+      String(mode + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     cycle();
-    if (!motion.matches && run)
-      document.querySelector('.legend').animate(
-        [
-          { opacity: 0.3, transform: 'translateY(5px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 240 },
-      );
-    $('num').textContent = '0' + (mode + 1) + ' / 03';
-    $('processTitle').textContent =
-      mode === 1
-        ? 'FlyerEngine. Ilustracja pracy edytora. Przeciągnięcie wody na trzecią pozycję przesuwa pozostałe produkty. Gotowa gazetka trafia do PDF A3.'
-        : row.flat().join(', ');
-    for (let i = 0; i < 4; i++) {
-      $('step' + i).textContent = row[i + 1][0];
-      $('tool' + i).textContent = row[i + 1][1];
-    }
   }
   $('prev').onclick = () => change(-1);
   $('next').onclick = () => change(1);
@@ -229,10 +187,10 @@ import Showcase from './art/Showcase.astro';
       'px';
     box.after(measure);
     let height = 0;
-    for (const item of projects) {
-      measure.querySelector('small span:last-child').textContent = item[1];
-      measure.querySelector('h2').textContent = item[0];
-      measure.querySelector('p').textContent = item[2];
+    for (const item of slides) {
+      measure.querySelector('small span:last-child').textContent = item.status;
+      measure.querySelector('h2').textContent = item.name;
+      measure.querySelector('p').textContent = item.blurb;
       height = Math.max(height, measure.offsetHeight);
     }
     measure.remove();
@@ -240,6 +198,5 @@ import Showcase from './art/Showcase.astro';
   }
   document.fonts.ready.then(fitCaption);
   addEventListener('resize', fitCaption);
-  if (location.hash === '#flyerengine') change(1);
-  else cycle();
+  change(0);
 </script>

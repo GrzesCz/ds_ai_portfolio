@@ -2,10 +2,9 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Cards.astro';
 const project = {
-  title: 'Fiszki edukacyjne',
+  slug: 'fiszki-system' as const,
   first: 'Fiszki',
   last: 'edukacyjne',
-  status: 'Nauka · projekt zakończony',
   lead: 'Aplikacja dobiera termin kolejnej powtórki, a bot na Discordzie przypomina o nadchodzącej sesji nauki.',
   problem:
     'Przy dużej liczbie fiszek trudno ustalić, do których pytań warto dziś wrócić. Ręczne planowanie powtórek zajmuje czas przeznaczony na naukę.',
@@ -13,7 +12,6 @@ const project = {
     'W TypeScript zaimplementowałem algorytm powtórek interwałowych. Interaktywne elementy w Astro korzystają z lokalnego stanu i pamięci przeglądarki.',
   outcome:
     'Użytkownik może przejść przez zaplanowane fiszki i sprawdzić odpowiedzi. Przypomnienia o kolejnych sesjach trafiają na serwer Discord.',
-  next: { slug: 'lens-system', name: 'Lens System' },
 };
 const features = [
   'Przeglądanie i nauka z wykorzystaniem interaktywnych wirtualnych fiszek',
@@ -27,14 +25,12 @@ const techDetails = [
   { name: 'Język', value: 'TypeScript' },
   { name: 'Integracje', value: 'Discord API' },
   { name: 'Stan', value: 'Nano Stores / LocalStorage' },
-  { name: 'Status', value: 'Zakończony' },
 ];
 
 const roles = [
-  'Projektowanie interfejsu użytkownika z myślą o wygodzie, minimalizmie i dostępności',
-  'Implementacja logiki aplikacji oraz algorytmu powtórek w TypeScript',
-  'Zarządzanie stanem aplikacji na frontendzie (Nano Stores) i lokalnym przechowywaniem danych',
-  'Optymalizacja wydajności strony (tzw. architektura Islands w Astro)',
+  'Zaprojektowałem interfejs fiszek i zaimplementowałem algorytm powtórek w TypeScript',
+  'Powiązałem stan aplikacji w Nano Stores z pamięcią przeglądarki',
+  'Zintegrowałem aplikację z Discordem i wdrożyłem ją w Astro',
 ];
 ---
 

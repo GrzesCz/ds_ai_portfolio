@@ -1,43 +1,32 @@
-# Astro Starter Kit: Minimal
+# Grzegorz Czopiński · portfolio
+
+[Zobacz stronę](https://grzescz.github.io/ds_ai_portfolio/) z projektami inżynierii danych, BI, AI i automatyzacji. Portfolio działa jako statyczna strona Astro na GitHub Pages.
+
+## Uruchomienie lokalne
+
+Wymagany jest Node.js 22.12 lub nowszy oraz npm.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Otwórz adres podany przez Astro ze ścieżką `/ds_ai_portfolio/`. Przed publikacją zbuduj stronę, sprawdź odnośniki i obejrzyj wygenerowaną wersję.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run check:site
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Aktualizacja treści
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- W `src/data/projects.ts` są nazwy, daty, statusy i kolejność projektów. Pierwsze cztery trafiają do wyróżnionych realizacji. Ich ilustracje przypisuje komponent `Projects.astro`.
+- Każda podstrona w `src/pages/projects/` używa wspólnego układu `ProjectLayout.astro`. Wartość `slug` musi odpowiadać nazwie pliku i wpisowi w danych.
+- W `src/components/art/` są ilustracje SVG. Zrzuty aplikacji w `public/screens/` przedstawiają dane demonstracyjne.
+- W `src/data/inwestycje.json` są fikcyjne kwoty w jednostkach po 100 tys. zł. Komponent `Budget.astro` pokazuje je w mln zł. Po zmianie danych trzeba też zaktualizować osobny projekt w `public/inwestycje-power-bi.zip`.
+- Pliki do pobrania, lokalne fonty i grafika udostępniania 1200 × 630 znajdują się w `public/`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Publikacja
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Po zmianie gałęzi `main` GitHub Actions buduje stronę i sprawdza nagłówki, odnośniki wewnętrzne, kotwice i zasoby. Po pomyślnym przejściu kontroli publikuje zawartość `dist/`. Konfiguracja wdrożenia znajduje się w `.github/workflows/deploy.yml`.

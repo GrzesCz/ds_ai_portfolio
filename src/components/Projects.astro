@@ -1,108 +1,110 @@
 ---
+import { projects } from '../data/projects';
 import Kopi from './art/Kopi.astro';
 import Optics from './art/Optics.astro';
 import Timesheet from './art/Timesheet.astro';
+import Scribe from './art/Scribe.astro';
+import Sheet from './art/Sheet.astro';
+import Feed from './art/Feed.astro';
+const art: { [slug: string]: typeof Kopi } = {
+  'flyer-engine': Sheet,
+  kopi: Kopi,
+  'lens-scribe': Scribe,
+  'etl-rynek-pracy': Feed,
+  'gabinet-okulistyczny': Optics,
+  'ewidencja-pracownikow': Timesheet,
+};
 ---
 
 <section class="block" id="projekty">
-  <div class="meta">02 / Wdrożenia</div><h2>Wybrane <i>realizacje.</i></h2><article class="work">
-    <Kopi /><div>
-      <small>01 &nbsp; / &nbsp; GDDKiA · produkcja</small><h3>System KOPI</h3><p>
-        Papierowe wnioski krążyły między departamentami. Trudno było sprawdzić, gdzie zatrzymała się sprawa.
-        Zaprojektowałem i wdrożyłem elektroniczny obieg dokumentacji od wniosku przez kolejne akceptacje po
-        archiwum.
-      </p><p><strong>Kilka departamentów obsługuje wnioski bez papieru.</strong></p><small
-        >PHP / MySQL / JavaScript</small
-      ><div class="row"><a href="/ds_ai_portfolio/projects/kopi/">Opis projektu System KOPI ↗</a></div>
-    </div>
-  </article><article class="work">
-    <Optics /><div>
-      <small>02 &nbsp; / &nbsp; Medycyna · produkcja</small><h3>Gabinet okulistyczny</h3><p>
-        Papierowe karty pacjentów i kalendarz wizyt utrudniały dostęp do historii leczenia oraz rozliczanie
-        usług.
-      </p><p>
-        Zaprojektowałem od podstaw system do obsługi gabinetu i wdrożyłem go na prywatnym serwerze.
-        Połączyłem rejestrację, dokumentację medyczną i płatności.
-      </p><p>
-        <strong
-          >Lekarz ma dostęp do historii pacjenta, a system automatycznie rozlicza wizyty i wystawia faktury.</strong>
-      </p><small>PHP / MySQL / JavaScript</small><div class="row">
-        <a href="/ds_ai_portfolio/projects/gabinet-okulistyczny/">Opis projektu Gabinet okulistyczny ↗</a>
-      </div>
-    </div>
-  </article><article class="work">
-    <Timesheet />
-    <div>
-      <small>03 &nbsp; / &nbsp; Kadry · produkcja</small><h3>Ewidencja pracowników</h3><p>
-        Sieć sześciu sklepów prowadziła grafiki zmian i śledziła terminy badań w arkuszach i na papierze.
-      </p><p>
-        Zaprojektowałem i wdrożyłem system do planowania zmian i ewidencji czasu pracy. System wykorzystuje
-        przepracowane godziny i dane o nieobecnościach do obliczania wynagrodzeń.
-      </p><p>
-        <strong
-          >Aplikacja blokuje wpisanie na zmianę osoby na urlopie. Przypomina też kadrom o terminach badań,
-          szkoleń BHP i umów.</strong>
-      </p><small>PHP / MariaDB / Bootstrap</small><div class="row">
-        <a href="/ds_ai_portfolio/projects/ewidencja-pracownikow/">Opis projektu Ewidencja pracowników ↗</a>
-      </div>
-    </div>
-  </article>
+  <div class="meta">02 / Projekty</div><h2>Wybrane <i>realizacje.</i></h2>
+  {
+    projects.slice(0, 4).map(({ slug, name, status, stack, summary, result }, i) => {
+      const Figure = art[slug as keyof typeof art];
+      return (
+        <article class="work" id={'projekt-' + slug}>
+          <div class="artwork">
+            <Figure />
+          </div>
+          <div>
+            <small>
+              0{i + 1} &nbsp; / &nbsp; {status}
+            </small>
+            <h3>{name}</h3>
+            <>
+              <p>{summary}</p>
+              <p>
+                <strong>{result}</strong>
+              </p>
+              <small>{stack}</small>
+            </>
+            <div class="row">
+              <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>
+                Zobacz projekt <span class="sr-only">{name}</span> →
+              </a>
+              {slug === 'flyer-engine' && (
+                <a href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt →</a>
+              )}
+              {slug === 'lens-scribe' && <a href="#certyfikaty">Wyróżnienie ↓</a>}
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
 </section>
 <section id="katalog" class="block">
-  <div class="meta">03 / Katalog</div><h2>Pozostałe <i>projekty.</i></h2><details>
-    <summary>FlyerEngine <small>Handel · produkcja</small></summary>
-    <p>
-      System pobiera ceny ze sklepu i łączy je ze zdjęciami produktów. Z jednego układu powstają gazetki i
-      plakaty A3.
-    </p>
-    <small>Python / FastAPI / React / PostgreSQL</small>
-    <div class="row">
-      <a href="/ds_ai_portfolio/projects/flyer-engine/">Opis projektu FlyerEngine ↗</a>
-      <a href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt ↗</a>
-    </div>
-  </details><details>
-    <summary>Employee Payslipper <small>Płace · komercyjny</small></summary><p>
-      Każda osoba powinna dostać własny dokument płacowy.
-    </p><p>
-      Zaprojektowałem i współtworzyłem proces od arkusza Excel po generowanie osobnych plików PDF i wysyłkę
-      e-mail.
-    </p><p><strong>Dokumenty powstają seryjnie z jednego źródła.</strong></p><small
-      >Python / Pandas / Flask</small
-    ><div class="row">
-      <a href="/ds_ai_portfolio/projects/payslipper/">Opis projektu Employee Payslipper ↗</a>
-    </div>
-  </details><details>
-    <summary>Pomocnik dla sklepu <small>Handel · produkcja</small></summary><p>
-      Jak przełożyć historię sprzedaży na zamówienie?
-    </p><p>W aplikacji połączyłem analizę obrotów z prognozą sprzedaży i tworzeniem list zakupów.</p><p>
-      <strong>Sklep otrzymuje listę produktów do zamówienia.</strong>
-    </p><small>PHP / MySQL / OpenAI API</small><div class="row">
-      <a href="/ds_ai_portfolio/projects/sklep-spozywczy/">Opis projektu Pomocnik dla sklepu ↗</a>
-    </div>
-  </details><details>
-    <summary>Rynek pracy <small>ETL · projekt edukacyjny</small></summary><p>
-      Zespoły potrzebowały ofert pracy z różnych źródeł w jednym formacie. W zespole diagnozowałem zużycie
-      pamięci procesów roboczych, optymalizowałem je i przeglądałem kod.
-    </p><p><strong>System udostępnia przez API kilka tysięcy ofert dziennie.</strong></p><small
-      >Python / Dramatiq / Redis / PostgreSQL</small
-    ><div class="row">
-      <a href="/ds_ai_portfolio/projects/etl-rynek-pracy/">Opis projektu Rynek pracy ↗</a>
-    </div>
-  </details><details>
-    <summary id="laboratorium">Fiszki edukacyjne <small>Nauka · zakończony</small></summary><p>
-      Jak wrócić do materiału we właściwym momencie?
-    </p><p>Połączyłem powtórki interwałowe z botem na Discordzie.</p><p>
-      <strong>Przypomnienia trafiają bezpośrednio na serwer.</strong>
-    </p><small>Astro / TypeScript / Discord API</small><div class="row">
-      <a href="/ds_ai_portfolio/projects/fiszki-system/">Opis projektu Fiszki edukacyjne ↗</a>
-    </div>
-  </details><details>
-    <summary>Lens System <small>Medycyna · R&D</small></summary><p>
-      Punktem wyjścia jest starszy system gabinetowy.
-    </p><p>Przebudowuję backend i rozwijam funkcje dyktowania, analizy obrazu oraz powiadomień SMS.</p><p>
-      <strong>Projekt rozwojowy, bez deklaracji wyniku klinicznego.</strong>
-    </p><small>FastAPI / Speech-to-Text / Twilio</small><div class="row">
-      <a href="/ds_ai_portfolio/projects/lens-system/">Opis projektu Lens System ↗</a>
-    </div>
-  </details>
+  <div class="meta">03 / Katalog</div><h2>Pozostałe <i>projekty.</i></h2>
+  {
+    projects.slice(4).map(({ slug, name, status, period, stack, summary, result }) => {
+      const Figure =
+        slug === 'ewidencja-pracownikow' ? Timesheet : slug === 'gabinet-okulistyczny' ? Optics : null;
+      return (
+        <details id={'projekt-' + slug}>
+          <summary>
+            {name} <small>{status}</small>
+          </summary>
+          <div class:list={['catalog-body', { illustrated: !!Figure }]}>
+            {Figure && (
+              <div class="work case-thumb">
+                <Figure />
+              </div>
+            )}
+            <div>
+              <>
+                <small>{period}</small>
+                <p>{summary}</p>
+                <p>
+                  <strong>{result}</strong>
+                </p>
+                <small>{stack}</small>
+              </>
+              <div class="row">
+                <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>Zobacz projekt {name} →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      );
+    })
+  }
 </section>
+<script>
+  function showTarget() {
+    const alias: Record<string, string> = {
+      laboratorium: 'projekt-fiszki-system',
+      kadry: 'projekt-ewidencja-pracownikow',
+      gabinet: 'projekt-gabinet-okulistyczny',
+      kopi: 'projekt-kopi',
+    };
+    const hash = location.hash.slice(1);
+    const target = document.getElementById(alias[hash] ?? hash);
+    if (!target) return;
+    const item = target.closest('details');
+    if (item) item.open = true;
+    if (item || alias[hash])
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+  showTarget();
+  window.addEventListener('hashchange', showTarget);
+</script>

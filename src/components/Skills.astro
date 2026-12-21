@@ -1,15 +1,29 @@
+---
+import Budget from './Budget.astro';
+---
+
 <section class="block" id="technologie">
-  <div class="meta" id="umiejetnosci">04 / Kompetencje</div><h2>Jak <i>pracuję.</i></h2><div class="skills">
+  <div class="meta" id="umiejetnosci">04 / Kompetencje</div>
+  <h2>Jak <i>pracuję.</i></h2>
+  <div class="skills">
     <div>
-      <small>/ 01</small><h3>Business Intelligence</h3><p>Power BI, DAX i Python w analizie inwestycji.</p>
-    </div><div>
-      <small>/ 02</small><h3>Inżynieria danych</h3><p>
-        Pobieranie i ujednolicanie ofert. PostgreSQL, Redis i Dramatiq.
-      </p>
-    </div><div>
-      <small>/ 03</small><h3>Aplikacje i automatyzacja</h3><p>
-        FastAPI, Celery i React przy składzie gazetek. Testy w Pytest i Playwright.
-      </p>
+      <small>01 / Analiza</small><h3>Zaczynam od decyzji</h3><p>
+        W raportach inwestycyjnych pokazuję, gdzie wykonanie odbiega od planu. Od wyniku całego portfela
+        można przejść do konkretnego zadania.
+      </p><a href="#raport">Sprawdź przykład ↓</a>
+    </div>
+    <div>
+      <small>02 / Inżynieria danych</small><h3>Szukam przyczyny</h3><p>
+        W projekcie rynku pracy sprawdzałem, które procesy zużywały za dużo pamięci podczas pobierania
+        ofert. Następnie optymalizowałem ich działanie.
+      </p><a href="/ds_ai_portfolio/projects/etl-rynek-pracy/">Zobacz proces ETL →</a>
+    </div>
+    <div>
+      <small>03 / Testy i wdrożenie</small><h3>Sprawdzam cały proces</h3><p>
+        W LENS Scribe testuję, czy dyktowanie zachowuje wcześniejszy wpis lekarza. Test przechodzi przez
+        zapis szkicu, odświeżenie i zatwierdzenie wizyty.
+      </p><a href="/ds_ai_portfolio/projects/lens-scribe/">Zobacz LENS Scribe →</a>
     </div>
   </div>
+  <Budget />
 </section>

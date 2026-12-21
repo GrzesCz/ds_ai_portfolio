@@ -5,10 +5,10 @@ import Editor from './Editor.astro';
 ---
 
 <svg id="sculpture" viewBox="0 0 640 540" role="img" aria-labelledby="processTitle"
-  ><title id="processTitle">
-    Rynek pracy. Przykładowe oferty z obszarów Python, SQL i BI przechodzą standaryzację w ETL i trafiają do
-    REST API. Schemat poglądowy.
-  </title><Material /><Listings /><Editor /><g id="other" display="none">
+  ><title id="processTitle">FlyerEngine. Od cen produktów do gazetki A3.</title><Material /><g
+    display="none"
+    id="jobs"><Listings /></g
+  ><Editor /><g id="other" display="none">
     <defs>
       <linearGradient id="top" x2="1" y2="1"
         ><stop stop-color="#7a4231"></stop><stop offset=".45" stop-color="#2a2223"></stop><stop
@@ -101,9 +101,8 @@ import Editor from './Editor.astro';
         y="102"
         font-size="23"
         font-weight="650"
-        fill="#fff3e7"
-        id="step0">Oferty</text
-      ><text x="18" y="128" font-size="18" fill="#dfc7ba" id="tool0">Dane źródłowe</text></g
+        fill="#fff3e7">Arkusz</text
+      ><text x="18" y="128" font-size="18" fill="#dfc7ba">Excel</text></g
     ><g transform="translate(320 206)"
       ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
         ><path d="M126 0l47 -26h127"></path><circle cx="126" r="4" fill="#ffac68"></circle></g
@@ -114,9 +113,8 @@ import Editor from './Editor.astro';
         y="209"
         font-size="23"
         font-weight="650"
-        fill="#fff3e7"
-        id="step1">Kolejka</text
-      ><text x="622" y="235" font-size="18" fill="#dfc7ba" id="tool1">Redis · Dramatiq</text></g
+        fill="#fff3e7">Dane</text
+      ><text x="622" y="235" font-size="18" fill="#dfc7ba">Pandas</text></g
     ><g transform="translate(320 313)"
       ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
         ><path d="M-126 0l-47 -26h-127"></path><circle cx="-126" r="4" fill="#ffac68"></circle></g
@@ -127,9 +125,8 @@ import Editor from './Editor.astro';
         y="316"
         font-size="23"
         font-weight="650"
-        fill="#fff3e7"
-        id="step2">Baza</text
-      ><text x="18" y="342" font-size="18" fill="#dfc7ba" id="tool2">PostgreSQL</text></g
+        fill="#fff3e7">Paski</text
+      ><text x="18" y="342" font-size="18" fill="#dfc7ba">Pliki PDF</text></g
     ><g transform="translate(320 420)"
       ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
         ><path d="M126 0l47 -26h127"></path><circle cx="126" r="4" fill="#ffac68"></circle></g
@@ -140,9 +137,8 @@ import Editor from './Editor.astro';
         y="423"
         font-size="23"
         font-weight="650"
-        fill="#fff3e7"
-        id="step3">REST API</text
-      ><text x="622" y="449" font-size="18" fill="#dfc7ba" id="tool3">FastAPI</text></g
+        fill="#fff3e7">Wysyłka</text
+      ><text x="622" y="449" font-size="18" fill="#dfc7ba">SMTP</text></g
     ><g stroke="#ffe0bd" stroke-width="3" stroke-linejoin="round" fill="#3c2824">
       <g transform="translate(320 87)"
         ><path d="M-42-9v37h62m-52-46v37h62m-52-49h62V9h-62Z"></path><path d="M-12-19h42m-42 9h30m-30 9h21"
@@ -152,17 +148,11 @@ import Editor from './Editor.astro';
         ><path d="M-44-13h88v14h-88Zm0 24h88v14h-88Z"></path><path d="M-34-6h10m-10 24h10M4-6h30M4 18h30"
         ></path></g
       >
-      <g id="database" transform="translate(320 310)"
+      <g display="none" transform="translate(320 310)"
         ><path d="M-36-17v36a36 12 0 0 0 72 0v-36Z"></path><ellipse cy="-17" rx="36" ry="12"></ellipse><path
           d="M-36 1a36 12 0 0 0 72 0"></path></g
       >
-      <path
-        id="outIcon"
-        d="M299 404l-23 16 23 16m42-32 23 16-23 16m-14-42-14 52"
-        stroke-width="5"
-        fill="none"></path><path
-        id="docIcon"
-        visibility="hidden"
+      <path d="M286 399h68v42h-68ZM286 399l34 26 34-26" stroke-width="5" fill="none"></path><path
         d="M298 281h30l14 14v42h-44Zm30 0v14h14m-35 12h26m-26 10h26"></path></g
     ><path d="M208 135v321" stroke="#ff9957" opacity=".45"></path><path
       d="M208 135v321"

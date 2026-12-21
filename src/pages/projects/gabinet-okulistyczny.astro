@@ -2,10 +2,9 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Optics.astro';
 const project = {
-  title: 'Gabinet okulistyczny',
+  slug: 'gabinet-okulistyczny' as const,
   first: 'Gabinet',
   last: 'okulistyczny',
-  status: 'Medycyna · produkcja',
   lead: 'Od rejestracji pacjenta do wystawienia faktury. System łączy kalendarz lekarza, kartę pacjenta i rozliczenia gabinetu.',
   problem:
     'Papierowa kartoteka i osobny terminarz utrudniały sprawdzenie poprzednich wizyt. Po konsultacji trzeba było jeszcze oddzielnie rozliczyć wykonane usługi.',
@@ -13,10 +12,9 @@ const project = {
     'Połączyłem rejestrację z elektroniczną kartą pacjenta. Przy każdej wizycie lekarz może sprawdzić wcześniejsze wpisy, uzupełnić dokumentację i wskazać usługi.',
   outcome:
     'System rozlicza zakończone wizyty i wystawia faktury. Aplikację wdrożyłem na prywatnym serwerze gabinetu.',
-  next: { slug: 'ewidencja-pracownikow', name: 'Ewidencja pracowników' },
 };
 const features = [
-  'Zarządzanie terminarzem wizyt i zaawansowany moduł rejestracji pacjentów',
+  'Zarządzanie terminarzem wizyt i moduł rejestracji pacjentów',
   'Elektroniczne prowadzenie szczegółowej dokumentacji medycznej (e-Karta)',
   'Zautomatyzowane rozliczanie odbytych wizyt lekarskich',
   'Wbudowane narzędzia do analizy danych operacyjnych z gabinetu',
@@ -28,15 +26,12 @@ const techDetails = [
   { name: 'Baza danych', value: 'MySQL' },
   { name: 'Frontend', value: 'Bootstrap, CSS, JavaScript' },
   { name: 'Wdrożenie', value: 'Prywatny serwer (on-premise)' },
-  { name: 'Status', value: 'Produkcja' },
 ];
 
 const roles = [
-  'Zaprojektowałem strukturę i logikę relacyjnej bazy danych (MySQL)',
-  'Zaimplementowałem kluczowe moduły biznesowe: rejestrację pacjentów, dokumentację medyczną (e-Karta), system rozliczeń',
-  'Stworzyłem system automatycznych powiadomień mailowych (CRON/harmonogramowanie)',
-  'Zaprojektowałem responsywny frontend aplikacji',
-  'Skonfigurowałem i wdrożyłem gotowy system na prywatnym serwerze klienta (on-premise)',
+  'Zaprojektowałem kartę pacjenta i powiązałem ją z terminarzem wizyt',
+  'Zbudowałem rozliczanie usług i wystawianie faktur',
+  'Dodałem powiadomienia e-mail i wdrożyłem aplikację na prywatnym serwerze gabinetu',
 ];
 ---
 

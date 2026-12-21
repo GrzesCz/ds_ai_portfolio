@@ -1,12 +1,13 @@
 ---
+import { projectInfo, type ProjectSlug } from '../data/projects';
 import BaseLayout from './BaseLayout.astro';
 import '../styles/project.css';
 
 interface Props {
-  title: string;
+  slug: ProjectSlug;
   first: string;
   last: string;
-  status: string;
+
   lead: string;
   problem: string;
   solution: string;
@@ -14,15 +15,15 @@ interface Props {
   features: string[];
   roles: string[];
   techDetails: { name: string; value: string }[];
-  next: { slug: string; name: string };
+
   completedItems?: string[];
   plannedItems?: string[];
 }
 const {
-  title,
+  slug,
   first,
   last,
-  status,
+
   lead,
   problem,
   solution,
@@ -30,12 +31,13 @@ const {
   features,
   roles,
   techDetails,
-  next,
+
   completedItems,
   plannedItems,
 } = Astro.props;
-const lab = title === 'Lens System';
-const demo = title === 'Ewidencja pracowników';
+const { name: title, next, status, period, anchor } = projectInfo(slug);
+const lab = slug === 'lens-system';
+const demo = slug === 'ewidencja-pracownikow';
 const story = [
   ['Problem', problem],
   ['Rozwiązanie', solution],
@@ -46,15 +48,15 @@ const story = [
 <BaseLayout title={title + ' | Grzegorz Czopiński'} description={lead}>
   <section class="case-intro">
     <div class="case-heading">
-      <a href="/ds_ai_portfolio/#projekty" class="back">← Wszystkie projekty</a>
+      <a href={`/ds_ai_portfolio/#${anchor}`} class="back">← Wróć do projektów</a>
       <div class="meta">{status}</div>
       <h1 aria-label={title}>{first} <i>{last}<span>.</span></i></h1>
-      <p>{lead}</p>
+      <p>{lead}</p><p class="period">{period}</p>
       <div class="row">
         {
           completedItems && (
             <a class="cta" href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">
-              Zobacz prospekt ↗
+              Zobacz prospekt →
             </a>
           )
         }
@@ -82,6 +84,7 @@ const story = [
       }
     </div>
   </section>
+  <slot name="evidence" />
   <section class="case-section case-list">
     <div><div class="meta">02 / Zakres</div><h2>Funkcje <i>systemu.</i></h2></div>
     <div>
@@ -138,7 +141,7 @@ const story = [
   <section class="case-section case-next">
     <a href={'/ds_ai_portfolio/projects/' + next.slug + '/'}>
       <small>Następny projekt</small>
-      <span>{next.name} ↗</span>
+      <span>{next.name} →</span>
     </a>
   </section>
 </BaseLayout>

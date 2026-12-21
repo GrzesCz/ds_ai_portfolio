@@ -1,44 +1,36 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Lens.astro';
-const project = {
-  title: 'Lens System',
-  first: 'Lens',
-  last: 'System',
-  status: 'Medycyna · w rozwoju',
-  lead: 'Rozwijam następcę systemu dla gabinetu okulistycznego. Sprawdzam, jak wykorzystać mowę i obraz do przygotowania dokumentacji wizyty.',
-  problem:
-    'W pierwszej wersji aplikacji lekarz ręcznie wprowadzał notatki oraz wyniki z urządzeń. Kolejny etap projektu dotyczy ograniczenia przepisywania tych informacji.',
-  solution:
-    'Przebudowuję backend w Pythonie i FastAPI. Pracuję nad transkrypcją dyktowanych notatek, odczytem wyników ze zdjęć oraz integracją z usługą SMS.',
-  outcome:
-    'Projekt jest w fazie rozwoju. Celem jest przygotowanie roboczego wpisu do sprawdzenia przez lekarza. Nie oceniam tu skuteczności klinicznej.',
-  next: { slug: 'kopi', name: 'System KOPI' },
-};
-const features = [
-  'Głosowe uzupełnianie historii chorób (Speech-to-Text)',
-  'Automatyczna ekstrakcja danych z obrazów aparatury medycznej (Computer Vision)',
-  'Zautomatyzowany system powiadomień SMS dla pacjentów',
-  'Nowoczesny, asynchroniczny backend w Pythonie (FastAPI)',
-  'Skalowalna architektura mikroserwisowa gotowa na kolejne moduły AI',
-];
-
-const techDetails = [
-  { name: 'Backend', value: 'Python, FastAPI' },
-  { name: 'AI & Machine Learning', value: 'OpenAI API, Computer Vision' },
-  { name: 'Integracje', value: 'Twilio (SMS API)' },
-  { name: 'Baza Danych', value: 'PostgreSQL, SQLAlchemy' },
-  { name: 'Status', value: 'W rozwoju' },
-];
-
-const roles = [
-  'Kompleksowa przebudowa architektury ze starszego języka PHP na nowoczesny Python',
-  'Integracja z modelami AI do przetwarzania głosu i obrazu (Speech-to-Text, Vision)',
-  'Integracja zewnętrznych API do obsługi komunikacji z pacjentami (SMS)',
-  'Wytwarzanie kodu przy pomocy asystentów programistycznych (Agentic AI)',
-];
 ---
 
-<ProjectLayout {...project} {features} {techDetails} {roles}>
+<ProjectLayout
+  slug="lens-system"
+  first="LENS"
+  last="System"
+  lead="Projektuję następcę aplikacji dla gabinetu okulistycznego. Zaczynam od formularza, w którym lekarz dokumentuje wizytę."
+  problem="Starsza aplikacja łączy rejestrację, dokumentację i rozliczenia. Przy jej przebudowie trzeba zachować kolejność czynności, do której przyzwyczaił się personel."
+  solution="Przygotowuję interaktywny prototyp. Na nim porównuję warianty formularza, podział informacji między prawe i lewe oko oraz sposób przechodzenia między polami."
+  outcome="Formularz jest na etapie prototypu. Moduł dyktowania LENS Scribe powstał w osobnym projekcie. Jego wdrożenie i późniejsza integracja z LENS System to dwa odrębne etapy."
+  features={[
+    'Układ formularza szczegółów wizyty',
+    'Osobne pola i sekcje dla prawego i lewego oka',
+    'Planowana integracja z modułem dyktowania',
+  ]}
+  roles={[
+    'Analizuję przebieg wizyty w dotychczasowym systemie',
+    'Projektuję i sprawdzam warianty interaktywnego formularza',
+    'Dokumentuję reguły wprowadzania danych i decyzje projektowe',
+  ]}
+  techDetails={[
+    { name: 'Etap', value: 'Prototyp interfejsu' },
+    { name: 'Zakres', value: 'Dokumentacja wizyty, model danych, integracja głosowa' },
+  ]}
+>
   <Artwork />
+  <section slot="evidence" class="case-section">
+    <h3>Powiązane projekty</h3><div class="row">
+      <a href="/ds_ai_portfolio/projects/lens-scribe/">LENS Scribe →</a><a
+        href="/ds_ai_portfolio/projects/gabinet-okulistyczny/">Pierwszy system gabinetowy →</a>
+    </div>
+  </section>
 </ProjectLayout>

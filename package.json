@@ -1,5 +1,5 @@
 {
-  "name": "temp_app",
+  "name": "grzegorz-czopinski-portfolio",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,12 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check:site": "node scripts/check-site.mjs",
     "astro": "astro"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.2.1",
-    "astro": "^6.0.3",
-    "lucide-astro": "^0.556.0",
-    "tailwindcss": "^4.2.1"
-  }
+    "astro": "^6.0.3"
+  },
+  "private": true
 }

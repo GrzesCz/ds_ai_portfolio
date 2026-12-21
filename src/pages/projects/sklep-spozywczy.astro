@@ -2,10 +2,9 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Shop.astro';
 const project = {
-  title: 'Pomocnik dla sklepu',
+  slug: 'sklep-spozywczy' as const,
   first: 'Pomocnik',
   last: 'dla sklepu',
-  status: 'Handel · analiza danych',
   lead: 'Jakie produkty zamówić i w jakiej ilości? Aplikacja zestawia historię sprzedaży z prognozą popytu dla poszczególnych towarów.',
   problem:
     'Zbyt duże zamówienie wiąże pieniądze w zapasach. Zbyt małe oznacza puste półki. Decyzję trzeba podjąć osobno dla każdego produktu.',
@@ -13,7 +12,6 @@ const project = {
     'Uporządkowałem dane z kas i przygotowałem wykresy sprzedaży oraz analizę rentowności. Do prognozowania zapotrzebowania wykorzystałem OpenAI API.',
   outcome:
     'Osoba odpowiedzialna za zaopatrzenie otrzymuje propozycję listy zakupów. Przed złożeniem zamówienia może porównać sugerowane ilości z historyczną sprzedażą.',
-  next: { slug: 'etl-rynek-pracy', name: 'Rynek pracy' },
 };
 const features = [
   'Wizualizacja obrotów i trendów sprzedażowych poszczególnych produktów w czasie',
@@ -31,11 +29,9 @@ const techDetails = [
 ];
 
 const roles = [
-  'Analizowałem procesy zatowarowania w sklepach spożywczych',
-  'Przetwarzałem, czyściłem i agregowałem dane z kas fiskalnych / bazy',
-  'Wdrożyłem modele sztucznej inteligencji z wykorzystaniem API OpenAI',
-  'Zaprojektowałem i zaimplementowałem interfejs graficzny w oparciu o Bootstrap, CSS i JavaScript',
-  'Opracowałem logikę generującą zautomatyzowane raporty dla zamówień',
+  'Uporządkowałem dane z kas i zagregowałem sprzedaż według produktów',
+  'Zbudowałem wykresy i zintegrowałem aplikację z OpenAI API',
+  'Opracowałem generowanie listy zakupów na podstawie prognoz',
 ];
 ---
 

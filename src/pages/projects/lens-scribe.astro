@@ -1,0 +1,45 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Artwork from '../../components/art/Scribe.astro';
+import Evidence from '../../components/Evidence.astro';
+---
+
+<ProjectLayout
+  slug="lens-scribe"
+  first="LENS"
+  last="Scribe"
+  lead="Lekarz dyktuje przebieg wizyty i sprawdza zaproponowane wpisy. Projekt zdobył wyróżnienie Best Project na kursie 10xDevs 4.0."
+  problem="Formularz zawiera osobne pola dla prawego i lewego oka. Przenoszenie notatek z nagrania wymaga przypisania każdej informacji do właściwego miejsca."
+  solution="Aplikacja zamienia nagranie na tekst, a model przygotowuje propozycję zgodną ze strukturą formularza. System pomija pola, które lekarz wcześniej wypełnił ręcznie."
+  outcome="Lekarz widzi szkic, poprawia go i zatwierdza dokument. LENS Scribe wdrożyłem jako oddzielny moduł. Integracja z rozwijanym LENS System jest kolejnym etapem."
+  features={[
+    'Lista wizyt na wybrany dzień i dostęp według roli',
+    'Dyktowanie przez mikrofon lub przesłanie nagrania',
+    'Podpowiedzi dla pól formularza i osobnych sekcji badania',
+    'Automatyczny zapis szkicu, korekta i zatwierdzenie dokumentu',
+  ]}
+  roles={[
+    'Zaprojektowałem przepływ od nagrania do zatwierdzonego formularza',
+    'Połączyłem transkrypcję i ekstrakcję danych z formularzem wizyty',
+    'W testach Playwright sprawdziłem przypisanie pól do właściwego oka i ochronę ręcznych wpisów',
+    'Przygotowałem automatyczne testy i wdrożyłem moduł',
+  ]}
+  techDetails={[
+    { name: 'Interfejs', value: 'React, TypeScript' },
+    { name: 'API i dane', value: 'FastAPI, PostgreSQL' },
+    { name: 'Testy', value: 'Pytest, Vitest, Playwright' },
+    { name: 'Wyróżnienie', value: '10xDevs 4.0 · Best Project' },
+  ]}
+>
+  <Artwork />
+  <Evidence
+    slot="evidence"
+    src="scribe"
+    caption="Formularz wizyty z panelem dyktowania i licznikiem uzupełnionych pól."
+    title="Które wpisy może uzupełnić model?"
+    text="W teście lekarz najpierw wpisuje powód wizyty. Po wgraniu nagrania sprawdzam, czy treść pozostała bez zmian po odświeżeniu strony i w zaakceptowanym dokumencie. Propozycja spoza listy dozwolonych wartości pozostawia puste pole."
+    ><a href="/ds_ai_portfolio/projects/lens-system/">Poznaj LENS System →</a><a
+      href="/ds_ai_portfolio/#certyfikaty">Zobacz wyróżnienie →</a
+    ></Evidence
+  >
+</ProjectLayout>

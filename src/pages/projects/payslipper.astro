@@ -2,10 +2,9 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Payroll.astro';
 const project = {
-  title: 'Employee Payslipper',
+  slug: 'payslipper' as const,
   first: 'Employee',
   last: 'Payslipper',
-  status: 'Płace · projekt zespołowy',
   lead: 'Jeden arkusz z wynagrodzeniami, osobny dokument dla każdego pracownika. Aplikacja tworzy pliki PDF i wysyła je bezpośrednio do odbiorców.',
   problem:
     'Dział kadr ręcznie przenosił dane z Excela do pasków wynagrodzeń. Każdy plik trzeba było dopasować do właściwego adresu e-mail.',
@@ -13,15 +12,12 @@ const project = {
     'Wspólnie z zespołem zbudowałem aplikację, która sprawdza zawartość arkusza, generuje indywidualne dokumenty i chroni je hasłami. Moduł wysyłki dołącza odpowiedni PDF do każdej wiadomości.',
   outcome:
     'Kadry uruchamiają cały proces z aplikacji dla Windows. Przygotowanie i wysłanie pasków zajmuje kilka minut zamiast kilku godzin, a przebieg wysyłki można sprawdzić w dzienniku zdarzeń.',
-  next: { slug: 'sklep-spozywczy', name: 'Pomocnik dla sklepu' },
 };
 const features = [
-  'Automatyczne pobieranie i walidacja danych kadrowych z plików Excel',
-  'Generowanie pasków wynagrodzeń w formacie PDF',
-  'Zabezpieczenie dokumentów hasłem (indywidualnie dla każdego pracownika)',
-  'Masowa wysyłka na adresy e-mail z obsługą załączników',
-  'Personalizacja treści wiadomości i szczegółowe logowanie zdarzeń (audyt)',
-  'Intuicyjny interfejs graficzny dostępny dla osób nietechnicznych (.exe)',
+  'Wczytanie i sprawdzenie danych z Excela',
+  'Utworzenie osobnego PDF z hasłem dla każdej osoby',
+  'Powiązanie adresu odbiorcy z załącznikiem i rejestr wysyłek',
+  'Uruchamianie aplikacji z pliku EXE w Windows',
 ];
 
 const techDetails = [
@@ -39,7 +35,7 @@ const roles = [
   'Zaimplementowałem przetwarzanie danych i generowanie plików PDF chronionych hasłem',
   'Stworzyłem moduł do masowej i spersonalizowanej wysyłki e-maili',
   'Zbudowałem prosty interfejs graficzny za pomocą HTML i frameworka Flask',
-  'Skompilowałem całą aplikację do łatwego w obsłudze pliku .exe dla działu HR',
+  'Przygotowałem plik EXE dla działu kadr przy użyciu PyInstaller',
 ];
 ---
 

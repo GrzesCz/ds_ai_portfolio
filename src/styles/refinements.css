@@ -1,0 +1,110 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.face {
+  height: auto;
+}
+.work .artwork > svg {
+  width: 100%;
+  display: block;
+}
+.details-link,
+.skills a,
+.catalog-body a {
+  color: var(--accent);
+}
+.catalog-body.illustrated {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  align-items: center;
+  padding-bottom: 24px;
+}
+.work.case-thumb {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+.courses {
+  margin: 28px 0;
+}
+.courses summary {
+  font-weight: 650;
+}
+.case-heading .period {
+  color: #ffd7bd;
+  font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .catalog-body.illustrated {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero .intro h1 {
+    margin: 16px 0 20px;
+  }
+  .hero .intro p {
+    font-size: 1rem;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .hero .intro .row {
+    margin-top: 14px;
+  }
+  .hero .intro .cta {
+    padding: 10px 20px;
+  }
+  .hero .showcase {
+    margin-top: 25px;
+    display: grid;
+    grid-template-areas: 'legend' 'tools' 'art';
+  }
+  .hero .legend {
+    grid-area: legend;
+  }
+  .hero .tools {
+    grid-area: tools;
+    width: 100%;
+    padding-top: 8px;
+  }
+  .hero .showcase .art {
+    grid-area: art;
+    max-height: 42svh;
+  }
+  .hero .legend .projectName {
+    font-size: clamp(1.55rem, 6.7vw, 2rem);
+    margin: 7px 0;
+  }
+  .hero .legend p {
+    line-height: 1.3;
+  }
+  .hero .caseLinks {
+    flex-direction: row;
+    gap: 4px 12px;
+  }
+  .hero .caseLinks a {
+    min-height: 36px;
+  }
+  .hero .tools .controls {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+}
+@media (max-width: 460px) {
+  .hero .tools {
+    gap: 4px;
+  }
+  .hero .caseLinks {
+    display: grid;
+    gap: 0;
+    justify-items: start;
+  }
+  .hero .caseLinks a {
+    min-height: 32px;
+  }
+}

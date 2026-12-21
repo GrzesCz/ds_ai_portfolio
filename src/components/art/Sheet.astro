@@ -1,0 +1,122 @@
+<button class="sheet" type="button">
+  <svg viewBox="0 0 600 445" aria-hidden="true">
+    <defs>
+      <linearGradient id="paper-ink" x2="0.8" y2="1">
+        <stop stop-color="#553125"></stop><stop offset="1" stop-color="#1b1718"></stop>
+      </linearGradient>
+      <linearGradient id="paper-fold">
+        <stop stop-color="#000" stop-opacity="0"></stop><stop offset=".48" stop-opacity=".5"></stop>
+        <stop offset=".51" stop-color="#ffbc86" stop-opacity=".45"></stop><stop
+          offset="1"
+          stop-color="#ffc38e"
+          stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+    <g transform="translate(300 206) rotate(-6)" stroke-linejoin="round">
+      <g stroke="#cb845c" stroke-width="1.5" fill="#241b19">
+        <rect x="-198" y="-127" width="428" height="302" rx="4"></rect>
+        <rect x="-206" y="-139" width="428" height="302" rx="4"></rect>
+        <rect x="-214" y="-151" width="428" height="302" rx="4" fill="url(#paper-ink)" stroke="#ffb57d"
+        ></rect>
+      </g>
+      <g stroke="#ffb57d" stroke-width="2" fill="none">
+        {
+          [1, -1].map((n) => (
+            <g transform={'scale(' + n + ' 1)'}>
+              <path d="M225-151h22M214-162v-19M225 151h22M214 162v19" />
+              <>
+                <circle cx="250" cy="0" r="8" />
+                <path d="M250-15v30M235 0h30" />
+              </>
+            </g>
+          ))
+        }
+        <path d="M0-179v20M0 159v23M-194-87H194M-194 93H194" opacity=".8"></path>
+      </g>
+      {
+        [-107, 107].map((x, i) => (
+          <g transform={'translate(' + x + ' 0)'} text-anchor="middle">
+            <text y="-108" fill="#ffb57d" font-size="19" font-family="Consolas,monospace">
+              STRONA A4
+            </text>
+            <text
+              y="58"
+              fill="#ffe5c9"
+              font-size="166"
+              font-family="Instrument"
+              font-style="italic"
+              data-page
+            >
+              {i === 0 ? 4 : 1}
+            </text>
+            <g fill="#e0a57b">
+              {Array.from({ length: 34 }, (_, n) => (
+                <rect
+                  x={-82 + 5 * n}
+                  y="112"
+                  width={[1, 3, 2, 4, 2][(n + i) % 5]}
+                  height={n % 7 === 0 ? 23 : 19}
+                />
+              ))}
+            </g>
+          </g>
+        ))
+      }
+      <rect x="-28" y="-151" width="56" height="302" fill="url(#paper-fold)"></rect>
+    </g>
+  </svg>
+  <span id="sheet-state" aria-live="polite">A3 · Awers · Strony 4 i 1</span>
+  <span class="turn">Odwróć arkusz ↻</span>
+</button>
+<script>
+  const sheet = document.querySelector<HTMLButtonElement>('.sheet')!;
+  const pages = sheet.querySelectorAll('[data-page]');
+  const state = sheet.querySelector('#sheet-state')!;
+  sheet.addEventListener('click', () => {
+    const back = sheet.classList.toggle('backside');
+    pages[0].textContent = back ? '2' : '4';
+    pages[1].textContent = back ? '3' : '1';
+    state.textContent = back ? 'A3 · Rewers · Strony 2 i 3' : 'A3 · Awers · Strony 4 i 1';
+  });
+</script>
+<style>
+  .sheet {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 8px;
+    line-height: 1.4;
+    padding: 0;
+    background: radial-gradient(closest-side, #70391666, transparent);
+    border: none;
+  }
+  .sheet svg {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 10px 12px #0005);
+  }
+  .sheet.backside svg {
+    transform: rotate(9deg);
+  }
+
+  .sheet.backside [data-page] {
+    fill: #ffb57d;
+  }
+  #sheet-state {
+    font:
+      0.85rem ui-monospace,
+      Consolas,
+      monospace;
+    color: #e4cec1;
+  }
+  .turn {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #ff966766;
+  }
+  .sheet:hover .turn {
+    border-color: currentColor;
+  }
+</style>
