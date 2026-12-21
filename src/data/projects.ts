@@ -1,6 +1,20 @@
 export const projects = [
   {
+    slug: 'etl-rynek-pracy',
+    placement: 'hero',
+    layer: 'jobs',
+    name: 'Rynek pracy',
+    status: 'GOTOIT · projekt zespołowy',
+    period: 'marzec – czerwiec 2025',
+    stack: 'Python / Dramatiq / Redis / PostgreSQL',
+    summary:
+      'W ramach projektu edukacyjnego zbudowaliśmy w chmurze system do pobierania i porządkowania ofert pracy. Zajmowałem się kolejką zadań, wdrożeniami i zużyciem pamięci.',
+    result: 'Kilka tysięcy ofert dziennie w jednym formacie, dostępnych dla zespołów przez API.',
+  },
+  {
     slug: 'flyer-engine',
+    placement: 'hero',
+    layer: 'flyer',
     name: 'FlyerEngine',
     status: 'Handel · produkcja',
     period: 'od maja 2026',
@@ -11,57 +25,9 @@ export const projects = [
       'W tym sklepie skład gazetki zajmuje teraz 10 minut zamiast całego dnia. To wynik stałego operatora przy produktach, które mają już zdjęcia w bazie.',
   },
   {
-    slug: 'lens-scribe',
-    name: 'LENS Scribe',
-    status: 'AI · wdrożony moduł',
-    period: 'wrzesień – listopad 2026',
-    stack: 'FastAPI / React / PostgreSQL / Playwright',
-    summary:
-      'Lekarz dyktuje przebieg wizyty. Model proponuje treść pustych pól i zachowuje wcześniejsze wpisy. Lekarz poprawia szkic i zatwierdza dokument.',
-    result: 'Best Project na kursie 10xDevs 4.0 za własny pomysł i jakość realizacji.',
-  },
-  {
-    slug: 'etl-rynek-pracy',
-    name: 'Rynek pracy',
-    status: 'GOTOIT · projekt zespołowy',
-    period: 'marzec – czerwiec 2025',
-    stack: 'Python / Dramatiq / Redis / PostgreSQL',
-    summary:
-      'W ramach projektu edukacyjnego zbudowaliśmy w chmurze system do pobierania i porządkowania ofert pracy. Zajmowałem się kolejką zadań, wdrożeniami i zużyciem pamięci.',
-    result: 'Kilka tysięcy ofert dziennie w jednym formacie, dostępnych dla zespołów przez API.',
-  },
-  {
-    slug: 'kopi',
-    name: 'System KOPI',
-    status: 'GDDKiA · wdrożenie',
-    period: 'październik 2018 – czerwiec 2021',
-    stack: 'PHP / MySQL / JavaScript',
-    summary:
-      'Zaprojektowałem elektroniczny obieg wniosków między departamentami. Autor widzi, na jakim etapie jest dokument i na czyją decyzję czeka.',
-    result: 'Kilka departamentów przeszło z papierowych wniosków na wspólny system.',
-  },
-  {
-    slug: 'ewidencja-pracownikow',
-    name: 'Ewidencja pracowników',
-    status: 'Kadry · produkcja',
-    period: 'od 2023',
-    stack: 'PHP / MariaDB / Bootstrap',
-    summary:
-      'Połączyłem grafik zmian, nieobecności i ewidencję godzin. System blokuje wpisanie na zmianę osoby na urlopie i przypomina kadrom o terminach badań, szkoleń BHP i umów.',
-    result: 'Sześć sklepów korzysta ze wspólnej listy płac.',
-  },
-  {
-    slug: 'gabinet-okulistyczny',
-    name: 'Gabinet okulistyczny',
-    status: 'Medycyna · produkcja',
-    period: 'od 2020',
-    stack: 'PHP / MySQL / JavaScript',
-    summary:
-      'Połączyłem rejestrację, kartotekę pacjentów i płatności w aplikacji działającej na prywatnym serwerze gabinetu.',
-    result: 'Lekarz ma dostęp do historii pacjenta, a system rozlicza wizyty i wystawia faktury.',
-  },
-  {
     slug: 'payslipper',
+    placement: 'hero',
+    layer: 'other',
     name: 'Employee Payslipper',
     status: 'Płace · projekt komercyjny',
     period: 'czerwiec 2025',
@@ -71,7 +37,52 @@ export const projects = [
     result: 'Kilka minut zamiast kilku godzin pracy działu kadr.',
   },
   {
+    slug: 'kopi',
+    placement: 'featured',
+    name: 'System KOPI',
+    status: 'GDDKiA · wdrożenie',
+    period: 'październik 2018 – czerwiec 2021',
+    stack: 'PHP / MySQL / JavaScript',
+    summary:
+      'Zaprojektowałem elektroniczny obieg wniosków między departamentami. Autor widzi, na jakim etapie jest dokument i na czyją decyzję czeka.',
+    result: 'Kilka departamentów przeszło z papierowych wniosków na wspólny system.',
+  },
+  {
+    slug: 'gabinet-okulistyczny',
+    placement: 'featured',
+    name: 'Gabinet okulistyczny',
+    status: 'Medycyna · produkcja',
+    period: 'od 2020',
+    stack: 'PHP / MySQL / JavaScript',
+    summary:
+      'Połączyłem rejestrację, kartotekę pacjentów i płatności w aplikacji działającej na prywatnym serwerze gabinetu.',
+    result: 'Lekarz ma dostęp do historii pacjenta, a system rozlicza wizyty i wystawia faktury.',
+  },
+  {
+    slug: 'ewidencja-pracownikow',
+    placement: 'featured',
+    name: 'Ewidencja pracowników',
+    status: 'Kadry · produkcja',
+    period: 'od 2023',
+    stack: 'PHP / MariaDB / Bootstrap',
+    summary:
+      'Połączyłem grafik zmian, nieobecności i ewidencję godzin. System blokuje wpisanie na zmianę osoby na urlopie i przypomina kadrom o terminach badań, szkoleń BHP i umów.',
+    result: 'Sześć sklepów korzysta ze wspólnej listy płac.',
+  },
+  {
+    slug: 'lens-scribe',
+    placement: 'catalog',
+    name: 'LENS Scribe',
+    status: 'AI · wdrożony moduł',
+    period: 'wrzesień – listopad 2026',
+    stack: 'FastAPI / React / PostgreSQL / Playwright',
+    summary:
+      'Lekarz dyktuje przebieg wizyty. Model proponuje treść pustych pól i zachowuje wcześniejsze wpisy. Lekarz poprawia szkic i zatwierdza dokument.',
+    result: 'Best Project na kursie 10xDevs 4.0 za własny pomysł i jakość realizacji.',
+  },
+  {
     slug: 'sklep-spozywczy',
+    placement: 'catalog',
     name: 'Pomocnik dla sklepu',
     status: 'Handel · produkcja',
     period: '2024 – 2025',
@@ -81,6 +92,7 @@ export const projects = [
   },
   {
     slug: 'fiszki-system',
+    placement: 'catalog',
     name: 'Fiszki edukacyjne',
     status: 'Nauka · zakończony',
     period: 'marzec – czerwiec 2026',
@@ -90,6 +102,7 @@ export const projects = [
   },
   {
     slug: 'lens-system',
+    placement: 'catalog',
     name: 'LENS System',
     status: 'Medycyna · w rozwoju',
     period: 'od czerwca 2026',

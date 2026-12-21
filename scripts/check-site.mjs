@@ -8,6 +8,17 @@ const pages = readdirSync('dist', { recursive: true }).filter((name) =>
 );
 assert(pages.includes('index.html') && pages.includes('404.html'));
 
+const home = readFileSync(join('dist', 'index.html'), 'utf8');
+const ids = Array.from(home.matchAll(/ id="projekt-([^"]+)"/g), (match) => match[1]);
+const slugs = pages
+  .map((path) => path.replaceAll('\\', '/').match(/^projects\/([^/]+)\/index\.html$/)?.[1])
+  .filter(Boolean);
+assert.deepEqual(
+  ids.sort(),
+  slugs.sort(),
+  'Każdy projekt musi wystąpić dokładnie raz w karuzeli, realizacjach lub katalogu.',
+);
+
 const checked = new Set();
 for (const name of pages) {
   const page = new URL(name.replaceAll('\\', '/'), root);

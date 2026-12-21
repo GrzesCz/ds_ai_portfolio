@@ -9,26 +9,21 @@
 .face {
   height: auto;
 }
-.work .artwork > svg {
-  width: 100%;
-  display: block;
+.showcase {
+  position: relative;
+}
+.slide-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.showcase #flyer:not([display]) {
+  display: none;
 }
 .details-link,
 .skills a,
 .catalog-body a {
   color: var(--accent);
-}
-.catalog-body.illustrated {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4%;
-  align-items: center;
-  padding-bottom: 24px;
-}
-.work.case-thumb {
-  display: block;
-  border: 0;
-  padding: 0;
 }
 .courses {
   margin: 28px 0;
@@ -41,10 +36,6 @@
   font-size: 1rem;
 }
 @media (max-width: 900px) {
-  .catalog-body.illustrated {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
   .hero .intro h1 {
     margin: 16px 0 20px;
   }

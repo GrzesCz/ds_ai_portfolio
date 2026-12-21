@@ -3,29 +3,23 @@ import { projects } from '../data/projects';
 import Kopi from './art/Kopi.astro';
 import Optics from './art/Optics.astro';
 import Timesheet from './art/Timesheet.astro';
-import Scribe from './art/Scribe.astro';
-import Sheet from './art/Sheet.astro';
-import Feed from './art/Feed.astro';
-const art: { [slug: string]: typeof Kopi } = {
-  'flyer-engine': Sheet,
+const art = {
   kopi: Kopi,
-  'lens-scribe': Scribe,
-  'etl-rynek-pracy': Feed,
   'gabinet-okulistyczny': Optics,
   'ewidencja-pracownikow': Timesheet,
 };
+const featured = projects.filter((project) => project.placement === 'featured');
+const catalog = projects.filter((project) => project.placement === 'catalog');
 ---
 
 <section class="block" id="projekty">
-  <div class="meta">02 / Projekty</div><h2>Wybrane <i>realizacje.</i></h2>
+  <div class="meta">02 / Wdrożenia</div><h2>Wybrane <i>realizacje.</i></h2>
   {
-    projects.slice(0, 4).map(({ slug, name, status, stack, summary, result }, i) => {
-      const Figure = art[slug as keyof typeof art];
+    featured.map(({ slug, name, status, stack, summary, result }, i) => {
+      const Figure = art[slug];
       return (
         <article class="work" id={'projekt-' + slug}>
-          <div class="artwork">
-            <Figure />
-          </div>
+          <Figure />
           <div>
             <small>
               0{i + 1} &nbsp; / &nbsp; {status}
@@ -42,10 +36,6 @@ const art: { [slug: string]: typeof Kopi } = {
               <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>
                 Zobacz projekt <span class="sr-only">{name}</span> →
               </a>
-              {slug === 'flyer-engine' && (
-                <a href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt →</a>
-              )}
-              {slug === 'lens-scribe' && <a href="#certyfikaty">Wyróżnienie ↓</a>}
             </div>
           </div>
         </article>
@@ -56,37 +46,25 @@ const art: { [slug: string]: typeof Kopi } = {
 <section id="katalog" class="block">
   <div class="meta">03 / Katalog</div><h2>Pozostałe <i>projekty.</i></h2>
   {
-    projects.slice(4).map(({ slug, name, status, period, stack, summary, result }) => {
-      const Figure =
-        slug === 'ewidencja-pracownikow' ? Timesheet : slug === 'gabinet-okulistyczny' ? Optics : null;
-      return (
-        <details id={'projekt-' + slug}>
-          <summary>
-            {name} <small>{status}</small>
-          </summary>
-          <div class:list={['catalog-body', { illustrated: !!Figure }]}>
-            {Figure && (
-              <div class="work case-thumb">
-                <Figure />
-              </div>
-            )}
-            <div>
-              <>
-                <small>{period}</small>
-                <p>{summary}</p>
-                <p>
-                  <strong>{result}</strong>
-                </p>
-                <small>{stack}</small>
-              </>
-              <div class="row">
-                <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>Zobacz projekt {name} →</a>
-              </div>
-            </div>
+    catalog.map(({ slug, name, status, period, stack, summary, result }) => (
+      <details id={'projekt-' + slug}>
+        <summary>
+          {name} <small>{status}</small>
+        </summary>
+        <div class="catalog-body">
+          <small>{period}</small>
+          <p>{summary}</p>
+          <p>
+            <strong>{result}</strong>
+          </p>
+          <small>{stack}</small>
+          <div class="row">
+            <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>Zobacz projekt {name} →</a>
+            {slug === 'lens-scribe' && <a href="#certyfikaty">Wyróżnienie ↓</a>}
           </div>
-        </details>
-      );
-    })
+        </div>
+      </details>
+    ))
   }
 </section>
 <script>

@@ -1,19 +1,14 @@
 ---
-import { projectInfo } from '../data/projects';
-const slides = [
-  { ...projectInfo('flyer-engine'), layer: 'flyer', blurb: 'Skład gazetki w 10 minut przy gotowych zdjęciach.' },
-  {
-    ...projectInfo('payslipper'),
-    layer: 'other',
-    blurb: 'Od arkusza do wysyłki pasków płac w kilka minut.',
-  },
-  {
-    ...projectInfo('etl-rynek-pracy'),
-    layer: 'jobs',
-    blurb: 'Kilka tysięcy ofert dziennie w jednym formacie.',
-  },
-].map(({ name, status, slug, blurb, layer }) => ({ name, status, slug, blurb, layer }));
+import { projects } from '../data/projects';
 import Showcase from './art/Showcase.astro';
+const blurbs = {
+  'etl-rynek-pracy': 'Kilka tysięcy ofert dziennie w jednym formacie.',
+  'flyer-engine': 'Skład gazetki w 10 minut przy gotowych zdjęciach.',
+  payslipper: 'Od arkusza do wysyłki pasków płac w kilka minut.',
+};
+const slides = projects
+  .filter((p) => p.placement === 'hero')
+  .map(({ name, status, slug, layer }) => ({ name, status, slug, layer, blurb: blurbs[slug] }));
 ---
 
 <section class="hero">
@@ -48,6 +43,7 @@ import Showcase from './art/Showcase.astro';
     </div>
   </div>
   <div class="showcase" data-slides={JSON.stringify(slides)}>
+    {slides.map(({ slug }) => <span class="slide-anchor" aria-hidden="true" id={'projekt-' + slug} />)}
     <div class="legend" aria-live="polite" aria-atomic="true">
       <small
         ><span id="num">01 / 03</span> &nbsp; · &nbsp; <span id="status">{slides[0].status}</span></small
@@ -56,8 +52,9 @@ import Showcase from './art/Showcase.astro';
       </p>
     </div><div class="art"><Showcase /></div><div class="tools">
       <div class="caseLinks">
-        <a id="openCase" href="/ds_ai_portfolio/projects/flyer-engine/">Poznaj projekt →</a><a
+        <a id="openCase" href={'/ds_ai_portfolio/projects/' + slides[0].slug + '/'}>Poznaj projekt →</a><a
           id="leaf"
+          hidden
           href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt →</a
         >
       </div><div class="controls">
@@ -105,6 +102,19 @@ import Showcase from './art/Showcase.astro';
     finished = false,
     epoch = 0;
   const slides = JSON.parse(document.querySelector('.showcase').dataset.slides);
+  const payroll = [
+    ['Arkusz', 'Excel'],
+    ['Dane', 'Pandas'],
+    ['Paski', 'Pliki PDF'],
+    ['Wysyłka', 'SMTP'],
+  ];
+  payroll.forEach(([step, tool], i) => {
+    $('step' + i).textContent = step;
+    $('tool' + i).textContent = tool;
+  });
+  $('outIcon').setAttribute('d', 'M286 399h68v42h-68ZM286 399l34 26 34-26');
+  $('database').setAttribute('visibility', 'hidden');
+  $('docIcon').setAttribute('visibility', 'visible');
   const root = document.documentElement;
   function refresh() {
     root.classList.toggle('hold', !run || !visible || document.hidden);
@@ -198,5 +208,11 @@ import Showcase from './art/Showcase.astro';
   }
   document.fonts.ready.then(fitCaption);
   addEventListener('resize', fitCaption);
-  change(0);
+  function selectLinkedProject() {
+    const linked = slides.findIndex(({ slug }) => location.hash === '#projekt-' + slug);
+    if (linked >= 0) change(linked - mode);
+    else if (!epoch) change(0);
+  }
+  selectLinkedProject();
+  addEventListener('hashchange', selectLinkedProject);
 </script>

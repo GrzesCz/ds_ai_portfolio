@@ -299,7 +299,7 @@ h2 i {
   align-items: center;
   gap: 7%;
 }
-.work:nth-of-type(even) .artwork {
+.work:nth-of-type(even) figure {
   order: 2;
 }
 .work h3 {
@@ -462,7 +462,7 @@ footer h2 {
     grid-template-columns: 1fr;
     gap: 30px;
   }
-  .work:nth-of-type(even) .artwork {
+  .work:nth-of-type(even) figure {
     order: 0;
   }
   .work figure {
@@ -1263,15 +1263,15 @@ dialog .between {
   aspect-ratio: 600/440;
   background: #0b222a;
 }
-.work .timesheet {
+.work .roster20 {
   aspect-ratio: 600/440;
   background: transparent;
   scroll-margin-top: 12vh;
 }
-.timesheet .float20 {
+.roster20 .float20 {
   transform: translate(7px, -12px);
 }
-.timesheet .key20 {
+.roster20 .key20 {
   position: absolute;
   left: 58.3%;
   top: 61.5%;
@@ -1282,48 +1282,48 @@ dialog .between {
   border-radius: 12px;
   touch-action: manipulation;
 }
-.timesheet .key20:focus-visible {
+.roster20 .key20:focus-visible {
   outline: 2px solid #fff2dd;
   outline-offset: 1px;
 }
-.timesheet .status20 {
+.roster20 .status20 {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
 }
-.timesheet:not(.scheduled20) .workday20,
-.timesheet.scheduled20 .leave20 {
+.roster20:not(.scheduled20) .workday20,
+.roster20.scheduled20 .leave20 {
   display: none;
 }
-.timesheet.scheduled20 .float20 {
+.roster20.scheduled20 .float20 {
   transform: translate(0, 0);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .timesheet .float20 {
+  .roster20 .float20 {
     transition: transform 0.35s cubic-bezier(0.15, 0.7, 0.25, 1.3);
   }
-  .timesheet:has(.key20:hover) .float20 {
+  .roster20:has(.key20:hover) .float20 {
     transform: translate(9px, -16px);
   }
-  .timesheet.scheduled20:has(.key20:hover) .float20 {
+  .roster20.scheduled20:has(.key20:hover) .float20 {
     transform: translate(2px, -4px);
   }
-  .timesheet:has(.key20:active) .float20 {
+  .roster20:has(.key20:active) .float20 {
     transform: translate(-2px, 4px);
     transition-duration: 0.08s;
   }
 }
-.glasses {
+.specs17 {
   transform-origin: 300px 220px;
   transform: rotate(-9deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .glasses {
+  .specs17 {
     transition: transform 0.75s cubic-bezier(0.22, 0.7, 0.24, 1);
   }
-  .work:is(:hover, :focus-within) .glasses {
+  .work:is(:hover, :focus-within) .specs17 {
     transform: translateY(19px) rotate(3deg);
   }
 }
