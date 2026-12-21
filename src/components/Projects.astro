@@ -1,10 +1,10 @@
 ---
 import { projects } from '../data/projects';
-import Kopi from './art/Kopi.astro';
+import Scribe from './art/Scribe.astro';
 import Optics from './art/Optics.astro';
 import Timesheet from './art/Timesheet.astro';
 const art = {
-  kopi: Kopi,
+  'lens-scribe': Scribe,
   'gabinet-okulistyczny': Optics,
   'ewidencja-pracownikow': Timesheet,
 };
@@ -36,6 +36,7 @@ const catalog = projects.filter((project) => project.placement === 'catalog');
               <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>
                 Zobacz projekt <span class="sr-only">{name}</span> →
               </a>
+              {slug === 'lens-scribe' && <a href="#certyfikaty">Wyróżnienie ↓</a>}
             </div>
           </div>
         </article>
@@ -60,7 +61,6 @@ const catalog = projects.filter((project) => project.placement === 'catalog');
           <small>{stack}</small>
           <div class="row">
             <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>Zobacz projekt {name} →</a>
-            {slug === 'lens-scribe' && <a href="#certyfikaty">Wyróżnienie ↓</a>}
           </div>
         </div>
       </details>

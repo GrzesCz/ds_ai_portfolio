@@ -330,6 +330,7 @@ details a {
 .work .map {
   background: #192733;
 }
+article.work > svg,
 .work figure svg {
   width: 100%;
   height: auto;
