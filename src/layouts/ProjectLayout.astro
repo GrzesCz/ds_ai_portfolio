@@ -1,24 +1,144 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import Navbar from '../components/Navbar.astro';
+import '../styles/project.css';
 
 interface Props {
   title: string;
-  description?: string;
+  first: string;
+  last: string;
+  status: string;
+  lead: string;
+  problem: string;
+  solution: string;
+  outcome: string;
+  features: string[];
+  roles: string[];
+  techDetails: { name: string; value: string }[];
+  next: { slug: string; name: string };
+  completedItems?: string[];
+  plannedItems?: string[];
 }
-
-const { title, description } = Astro.props;
+const {
+  title,
+  first,
+  last,
+  status,
+  lead,
+  problem,
+  solution,
+  outcome,
+  features,
+  roles,
+  techDetails,
+  next,
+  completedItems,
+  plannedItems,
+} = Astro.props;
+const lab = title === 'Lens System';
+const demo = title === 'Ewidencja pracowników';
+const story = [
+  ['Problem', problem],
+  ['Rozwiązanie', solution],
+  [lab ? 'Etap prac' : 'Rezultat', outcome],
+];
 ---
 
-<BaseLayout title={`${title} | Grzegorz Czopiński`} description={description}>
-  <Navbar />
-  <main class="pt-20">
-    <slot />
-  </main>
-
-  <footer class="border-t border-gray-800 py-8 text-center text-gray-500 text-sm">
-    <div class="max-w-6xl mx-auto px-4">
-      <p>&copy; {new Date().getFullYear()} Grzegorz Czopiński. Wszystkie prawa zastrzeżone.</p>
+<BaseLayout title={title + ' | Grzegorz Czopiński'} description={lead}>
+  <section class="case-intro">
+    <div class="case-heading">
+      <a href="/ds_ai_portfolio/#projekty" class="back">← Wszystkie projekty</a>
+      <div class="meta">{status}</div>
+      <h1 aria-label={title}>{first} <i>{last}<span>.</span></i></h1>
+      <p>{lead}</p>
+      <div class="row">
+        {
+          completedItems && (
+            <a class="cta" href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">
+              Zobacz prospekt ↗
+            </a>
+          )
+        }
+        <a href="#opis" class:list={[{ cta: !completedItems }]}>O projekcie ↓</a>
+      </div>
     </div>
-  </footer>
+    <div class="work case-art">
+      <slot />
+      {demo && <p class="demo-hint">Naciśnij klawisz „Urlop” i sprawdź sumę godzin w tygodniu.</p>}
+    </div>
+  </section>
+  <section class="case-section" id="opis">
+    <div class="meta">01 / Projekt</div>
+    <h2>{lab ? 'Nad czym' : 'Jak to'} <i>{lab ? 'pracuję.' : 'działa.'}</i></h2>
+    <div class="story">
+      {
+        story.map(([heading, text]) => (
+          <div>
+            <>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <section class="case-section case-list">
+    <div><div class="meta">02 / Zakres</div><h2>Funkcje <i>systemu.</i></h2></div>
+    <div>
+      <ul>{features.map((item) => <li>{item}</li>)}</ul>
+      {
+        completedItems && (
+          <details>
+            <>
+              <summary>Co już wdrożyłem</summary>
+              <ul>
+                {completedItems.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </>
+          </details>
+        )
+      }
+      {
+        plannedItems && (
+          <details>
+            <>
+              <summary>Co planuję</summary>
+              <ul>
+                {plannedItems.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </>
+          </details>
+        )
+      }
+    </div>
+  </section>
+  <section class="case-section case-list">
+    <div><div class="meta">03 / Realizacja</div><h2>Moja <i>rola.</i></h2></div>
+    <div>
+      <ul>{roles.map((item) => <li>{item}</li>)}</ul>
+      <h3>Technologie i środowisko</h3>
+      <dl>
+        {
+          techDetails.map(({ name, value }) => (
+            <div>
+              <>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+  <section class="case-section case-next">
+    <a href={'/ds_ai_portfolio/projects/' + next.slug + '/'}>
+      <small>Następny projekt</small>
+      <span>{next.name} ↗</span>
+    </a>
+  </section>
 </BaseLayout>

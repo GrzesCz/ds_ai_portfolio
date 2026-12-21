@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/ds_ai_portfolio/favicon.svg">
-<style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style>
+<style>:root{color-scheme:dark}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style>
 <title>Gazetka bez przepisywania cen</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Work+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/ds_ai_portfolio/fonts/fonts.css">
 <style>
 /* ============================================================
    Prospekt FlyerEngine — kierunek „katalog mozliwosci".
-   Granat, kosc i jedna drukarska cyjan. Krój szeryfowy o zmiennej
+   Grafit, krem i miedź. Krój szeryfowy o zmiennej
    optyce niesie naglowki, bezszeryfowy tekst biegnacy.
    Swiadomie jednomotywowy (ciemny) — taki ma byc material.
    ============================================================ */
 :root{
-  --bg:#0e1220;
-  --bg2:#151a2b;
-  --line:#2a3149;
-  --ink:#e8e9f1;
-  --dim:#959cb5;
-  --faint:#8088a4;
-  --cy:#63c3e0;
-  --cy-deep:#2f7f99;
+  --bg:#0e1013;
+  --bg2:#1a191b;
+  --line:#423934;
+  --ink:#faf6ef;
+  --dim:#bfc0c4;
+  --faint:#afacaa;
+  --cy:#ff9667;
+  --cy-deep:#b56240;
   --warn:#e0a458;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Work Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Manrope",Georgia,"Times New Roman",serif;
+  --sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 body{
@@ -566,6 +566,13 @@ figure.shot figcaption b,.sidecap b{
 }
 .foot .powrot:hover{color:var(--cy);border-color:var(--cy)}
 </style>
+<style>
+.back-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;font-size:15px;text-decoration:none;margin-bottom:1.75rem}
+.back-link:hover{color:var(--cy)}
+.cover h1,h2{font-weight:560;letter-spacing:-.055em}
+.cover h1 i,h2 i{font-family:Instrument,Georgia,serif;color:#ffdfc8;letter-spacing:-.025em;font-weight:400}
+.cover h1{font-size:clamp(2.5rem,5vw,4.6rem)}
+</style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -677,6 +684,7 @@ figure.shot figcaption b,.sidecap b{
 
   <!-- ================= OKŁADKA ================= -->
   <header class="cover">
+    <a class="back-link" href="/ds_ai_portfolio/projects/flyer-engine/">← Wróć do projektu FlyerEngine</a>
     <p class="brand">Flyer <span>Engine</span></p>
     <nav class="skok" aria-label="Skróty do bloków">
       <a href="#dane">Dane</a>
@@ -686,9 +694,9 @@ figure.shot figcaption b,.sidecap b{
     </nav>
     <div class="cover-grid">
       <div>
-        <h1>Most między systemem cenowym sklepu <i>a plikiem do druku</i>.</h1>
+        <h1>Od cen w sklepie <i>do gotowej gazetki.</i></h1>
         <p class="lede">
-          To nie jest program graficzny i nie próbuje nim być. Układ gazetki
+          Układ gazetki
           powstaje raz. Potem cyklicznie
           <strong>ceny wchodzą do niego same</strong> — prosto z systemu
           sprzedażowego sklepu.
@@ -783,46 +791,46 @@ figure.shot figcaption b,.sidecap b{
 
     <div class="diagram zrodla">
       <svg viewBox="0 0 900 306" role="img" aria-label="Trzy działające kanały danych — plik Excel, baza systemu sprzedażowego oraz serwer stojący w sklepie — zbiegają się w magazynie promocji, z którego powstaje gazetka. Czwarta linia, przerywana, oznacza miejsce na dowolne kolejne źródło.">
-        <g fill="none" stroke="#2f7f99" stroke-width="1">
+        <g fill="none" stroke="#b56240" stroke-width="1">
           <path d="M284 42 C 380 42, 400 156, 470 156"></path>
           <path d="M284 118 C 380 118, 400 156, 470 156"></path>
           <path d="M284 194 C 380 194, 400 156, 470 156"></path>
           <path d="M516 156 H700"></path>
         </g>
-        <path d="M284 270 C 380 270, 400 156, 470 156" fill="none" stroke="#2f7f99"
+        <path d="M284 270 C 380 270, 400 156, 470 156" fill="none" stroke="#b56240"
               stroke-width="1" stroke-dasharray="5 4"></path>
-        <g fill="#63c3e0">
+        <g fill="#ff9667">
           <circle cx="278" cy="42" r="3"></circle>
           <circle cx="278" cy="118" r="3"></circle>
           <circle cx="278" cy="194" r="3"></circle>
           <circle cx="706" cy="156" r="3"></circle>
         </g>
-        <circle cx="278" cy="270" r="3" fill="none" stroke="#2f7f99" stroke-width="1"></circle>
-        <circle cx="493" cy="156" r="12" fill="none" stroke="#63c3e0" stroke-width="1"></circle>
-        <circle cx="493" cy="156" r="3.5" fill="#63c3e0"></circle>
-        <g font-family="Fraunces,Georgia,serif" font-size="19" fill="#e8e9f1">
+        <circle cx="278" cy="270" r="3" fill="none" stroke="#b56240" stroke-width="1"></circle>
+        <circle cx="493" cy="156" r="12" fill="none" stroke="#ff9667" stroke-width="1"></circle>
+        <circle cx="493" cy="156" r="3.5" fill="#ff9667"></circle>
+        <g font-family="Fraunces,Georgia,serif" font-size="19" fill="#faf6ef">
           <text x="34" y="48">Plik Excel lub CSV</text>
           <text x="34" y="124">Baza sklepu</text>
           <text x="34" y="200">Serwer stojący w sklepie</text>
           <text x="716" y="150">Gazetka</text>
         </g>
-        <text x="34" y="276" font-family="Fraunces,Georgia,serif" font-size="19" fill="#959cb5">Dowolne inne źródło</text>
-        <g font-family="'Work Sans',sans-serif" font-size="12.5" fill="#959cb5" font-weight="400">
+        <text x="34" y="276" font-family="Fraunces,Georgia,serif" font-size="19" fill="#bfc0c4">Dowolne inne źródło</text>
+        <g font-family="'Work Sans',sans-serif" font-size="12.5" fill="#bfc0c4" font-weight="400">
           <text x="34" y="66">z makr sklepowych</text>
           <text x="34" y="142">system sprzedażowy, przez VPN</text>
           <text x="34" y="218">pliki DBF po SSH</text>
           <text x="716" y="170">broszura A3 i plakaty</text>
         </g>
-        <text x="34" y="294" font-family="'Work Sans',sans-serif" font-size="12.5" fill="#8088a4" font-weight="400">nowy kanał, nie nowa aplikacja</text>
+        <text x="34" y="294" font-family="'Work Sans',sans-serif" font-size="12.5" fill="#afacaa" font-weight="400">nowy kanał, nie nowa aplikacja</text>
         <g font-family="'Work Sans',sans-serif" font-size="10.5" letter-spacing="1.6" font-weight="500">
-          <text x="493" y="190" text-anchor="middle" fill="#63c3e0">MAGAZYN PROMOCJI</text>
-          <text x="493" y="206" text-anchor="middle" fill="#8088a4">PLU · CENA · RABAT</text>
-          <text x="493" y="222" text-anchor="middle" fill="#8088a4">JEDNOSTKA · CZAS</text>
+          <text x="493" y="190" text-anchor="middle" fill="#ff9667">MAGAZYN PROMOCJI</text>
+          <text x="493" y="206" text-anchor="middle" fill="#afacaa">PLU · CENA · RABAT</text>
+          <text x="493" y="222" text-anchor="middle" fill="#afacaa">JEDNOSTKA · CZAS</text>
         </g>
-        <g><use style="color:#63c3e0" href="#ic-arkusz" x="0" y="26" width="24" height="24"></use></g>
-        <g><use style="color:#63c3e0" href="#ic-baza" x="0" y="102" width="24" height="24"></use></g>
-        <g><use style="color:#63c3e0" href="#ic-serwer" x="0" y="178" width="24" height="24"></use></g>
-        <g fill="none" stroke="#2f7f99" stroke-width="1.4" stroke-linecap="round">
+        <g><use style="color:#ff9667" href="#ic-arkusz" x="0" y="26" width="24" height="24"></use></g>
+        <g><use style="color:#ff9667" href="#ic-baza" x="0" y="102" width="24" height="24"></use></g>
+        <g><use style="color:#ff9667" href="#ic-serwer" x="0" y="178" width="24" height="24"></use></g>
+        <g fill="none" stroke="#b56240" stroke-width="1.4" stroke-linecap="round">
           <rect x="1" y="255" width="22" height="22" rx="2" stroke-dasharray="3 3"></rect>
           <path d="M12 260.5v11M6.5 266h11"></path>
         </g>
@@ -1218,7 +1226,7 @@ figure.shot figcaption b,.sidecap b{
       Dane na zrzutach są demonstracyjne — nazwa sieci, adresy i ceny
       zostały zmyślone, żeby nie pokazywać liczb prawdziwego klienta.
     </p>
-    <a class="powrot" href="https://grzescz.github.io/ds_ai_portfolio/projects/flyer-engine">&larr; Wróć do opisu projektu</a>
+    <a class="powrot" href="/ds_ai_portfolio/projects/flyer-engine/">&larr; Wróć do opisu projektu</a>
   </footer>
 
 </div>

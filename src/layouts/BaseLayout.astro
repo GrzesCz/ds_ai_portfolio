@@ -1,16 +1,23 @@
 ---
+import Navbar from '../components/Navbar.astro';
+import Contact from '../components/Contact.astro';
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = 'Grzegorz Czopiński — Data Scientist & AI Engineer. 12 lat doświadczenia w analizie danych, automatyzacji i Business Intelligence.' } = Astro.props;
+const {
+  title,
+  description = 'Grzegorz Czopiński — Data Engineering, BI i AI. Projekty z zakresu analizy danych i automatyzacji pracy z dokumentami.',
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/ds_ai_portfolio/avatar.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="pl" class="scroll-smooth">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,49 +39,14 @@ const ogImage = new URL('/ds_ai_portfolio/avatar.png', Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-
+    <link rel="icon" href="/ds_ai_portfolio/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ds_ai_portfolio/fonts/fonts.css" />
     <title>{title}</title>
   </head>
-  <body class="bg-primary text-gray-200 font-sans antialiased">
-    <slot />
-
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('animate-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-      );
-
-      document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-        observer.observe(el);
-      });
-    </script>
-
-    <style is:global>
-      @import "../styles/global.css";
-      
-      .animate-on-scroll {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-      }
-      .animate-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    </style>
+  <body>
+    <a href="#main" class="skip">Przejdź do treści</a>
+    <Navbar />
+    <main id="main"><slot /></main>
+    <Contact />
   </body>
 </html>

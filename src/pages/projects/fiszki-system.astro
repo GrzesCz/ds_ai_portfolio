@@ -1,30 +1,24 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-
-const metrics = [
-  { value: 'SSG', label: 'statyczne generowanie (Astro)', icon: '🚀' },
-  { value: 'Typy', label: 'pełne bezpieczeństwo (TS)', icon: '🛡️' },
-  { value: 'Discord', label: 'zautomatyzowane powiadomienia', icon: '🤖' },
-  { value: 'Gotowy', label: 'faza rozwoju', icon: '✅' },
-];
-
-const challenges = [
-  {
-    title: 'Założenia projektu',
-    description: 'Głównym celem było stworzenie bardzo szybkiej aplikacji edukacyjnej, która pomoże użytkownikom w efektywnej nauce dzięki wdrożeniu mechanizmu powtórek w odstępach (Spaced Repetition). Projekt posłużył jako pole do eksperymentów z architekturą statycznego generowania (SSG) w ekosystemie Astro oraz automatyzacją notyfikacji.',
-    icon: '🎯',
-  },
-  {
-    title: 'Rezultat i Automatyzacja',
-    description: 'Ukończyłem i pomyślnie wdrożyłem aplikację. Zbudowałem solidną bazę frontendową (TypeScript, Tailwind) oraz zintegrowałem system z API Discorda. Dzięki temu użytkownicy otrzymują zautomatyzowane przypomnienia o nadchodzących sesjach nauki, co znacząco zwiększa regularność powtórek.',
-    icon: '🏆',
-  },
-];
-
+import Artwork from '../../components/art/Cards.astro';
+const project = {
+  title: 'Fiszki edukacyjne',
+  first: 'Fiszki',
+  last: 'edukacyjne',
+  status: 'Nauka · projekt zakończony',
+  lead: 'Aplikacja dobiera termin kolejnej powtórki, a bot na Discordzie przypomina o nadchodzącej sesji nauki.',
+  problem:
+    'Przy dużej liczbie fiszek trudno ustalić, do których pytań warto dziś wrócić. Ręczne planowanie powtórek zajmuje czas przeznaczony na naukę.',
+  solution:
+    'W TypeScript zaimplementowałem algorytm powtórek interwałowych. Interaktywne elementy w Astro korzystają z lokalnego stanu i pamięci przeglądarki.',
+  outcome:
+    'Użytkownik może przejść przez zaplanowane fiszki i sprawdzić odpowiedzi. Przypomnienia o kolejnych sesjach trafiają na serwer Discord.',
+  next: { slug: 'lens-system', name: 'Lens System' },
+};
 const features = [
   'Przeglądanie i nauka z wykorzystaniem interaktywnych wirtualnych fiszek',
   'Wbudowany algorytm optymalizacji powtórek (Spaced Repetition)',
-  'Ekstremalna szybkość ładowania dzięki frameworkowi Astro',
+  'Statyczne generowanie stron w Astro',
   'Automatyczne wysyłanie przypomnień o powtórkach na serwer Discord',
 ];
 
@@ -44,126 +38,6 @@ const roles = [
 ];
 ---
 
-<ProjectLayout
-  title="System Fiszek Edukacyjnych — Laboratorium Innowacji"
-  description="Platforma webowa do nauki z wykorzystaniem fiszek i algorytmu Spaced Repetition. Budowana w Astro i TypeScript."
->
-  <div class="max-w-6xl mx-auto px-4 py-12">
-    <!-- Breadcrumb -->
-    <nav class="mb-8 text-sm" aria-label="Breadcrumb">
-      <ol class="flex items-center gap-2 text-gray-500">
-        <li><a href="/ds_ai_portfolio/" class="hover:text-purple-400 transition-colors">Strona główna</a></li>
-        <li>/</li>
-        <li><a href="/ds_ai_portfolio/#projekty" class="hover:text-purple-400 transition-colors">Projekty</a></li>
-        <li>/</li>
-        <li class="text-gray-300">System Fiszek Edukacyjnych</li>
-      </ol>
-    </nav>
-
-    <!-- Header -->
-    <div class="mb-12">
-      <div class="inline-block bg-purple-600 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 shadow-lg shadow-purple-600/30">
-        Zakończony
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-extrabold text-white mb-4">System Fiszek Edukacyjnych</h1>
-      <p class="text-gray-400 text-lg max-w-3xl mb-6">
-        Interaktywna platforma webowa, którą zaprojektowałem do optymalizacji procesu nauki. 
-        Projekt powstał jako miejsce do eksperymentowania z frameworkiem Astro i budowania niesamowicie szybkich interfejsów w TypeScript.
-      </p>
-      <div class="flex flex-wrap gap-2">
-        {['Astro', 'TypeScript', 'Tailwind CSS'].map((tag) => (
-          <span class="px-3 py-1 text-xs bg-purple-500/10 text-purple-400 rounded-md border border-purple-500/20">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <!-- Metrics -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-16">
-      {metrics.map((m) => (
-        <div class="bg-card border border-gray-800 rounded-xl p-5 text-center">
-          <div class="text-3xl mb-2">{m.icon}</div>
-          <div class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-200">
-            {m.value}
-          </div>
-          <p class="text-gray-400 text-sm mt-1">{m.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <!-- Problem / Solution / Result -->
-    <div class="mb-16">
-      <h2 class="text-2xl font-bold text-white mb-6">O projekcie</h2>
-      <div class="space-y-6">
-        {challenges.map((c) => (
-          <div class="bg-card border border-gray-800 rounded-xl p-6">
-            <div class="flex items-start gap-4">
-              <span class="text-2xl flex-shrink-0">{c.icon}</span>
-              <div>
-                <h3 class="text-white font-bold text-lg mb-2">{c.title}</h3>
-                <p class="text-gray-400 leading-relaxed">{c.description}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Features -->
-    <div class="mb-16">
-      <h2 class="text-2xl font-bold text-white mb-6">Co wdrożyłem</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {features.map((f) => (
-          <div class="flex items-start gap-3 bg-card border border-gray-800 rounded-lg p-4">
-            <span class="text-purple-400 mt-0.5 flex-shrink-0">▸</span>
-            <span class="text-gray-300 text-sm">{f}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Tech Details -->
-    <div class="mb-16">
-      <h2 class="text-2xl font-bold text-white mb-6">Stack technologiczny</h2>
-      <div class="bg-card border border-gray-800 rounded-xl overflow-hidden">
-        <table class="w-full text-sm">
-          {techDetails.map((t, i) => (
-            <tr class={i % 2 === 0 ? 'bg-card' : 'bg-primary/30'}>
-              <td class="px-6 py-3 text-gray-500 font-medium w-1/3">{t.name}</td>
-              <td class="px-6 py-3 text-gray-300">{t.value}</td>
-            </tr>
-          ))}
-        </table>
-      </div>
-    </div>
-
-    <!-- My Role -->
-    <div class="mb-16">
-      <h2 class="text-2xl font-bold text-white mb-6">Moja rola w projekcie</h2>
-      <div class="bg-card border border-gray-800 rounded-xl p-6">
-        <p class="text-gray-400 leading-relaxed mb-4">
-          Projekt ten traktuję jako pole badawcze do eksperymentowania z nowymi technologiami i architekturami:
-        </p>
-        <ul class="space-y-3">
-          {roles.map((r) => (
-            <li class="text-gray-300 flex items-start gap-3">
-              <span class="text-purple-400 mt-1 flex-shrink-0">✓</span>
-              <span>{r}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
-    <!-- Back -->
-    <div class="flex gap-4 items-start">
-      <a
-        href="/ds_ai_portfolio/#projekty"
-        class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
-      >
-        ← Wróć do sekcji Projektów
-      </a>
-    </div>
-  </div>
+<ProjectLayout {...project} {features} {techDetails} {roles}>
+  <Artwork />
 </ProjectLayout>

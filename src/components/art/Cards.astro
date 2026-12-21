@@ -1,0 +1,78 @@
+---
+import Material from './Material.astro';
+---
+
+<svg
+  viewBox="0 0 600 440"
+  role="img"
+  aria-label="Pytanie z SQL. Jak połączyć dwie tabele?"
+>
+  <Material />
+  <path d="M22 20h556v400H22z" fill="url(#dots)"></path>
+  <ellipse cx="300" cy="220" rx="270" ry="206" fill="url(#warm)"></ellipse>
+  <g fill="#fff3e5" font-weight="650">
+    <g transform="rotate(-13 300 220)"
+      ><rect
+        x="106"
+        y="85"
+        width="365"
+        height="264"
+        rx="18"
+        stroke="#a36645"
+        stroke-width="2"
+        fill="url(#glass)"></rect></g
+    >
+    <g transform="rotate(9 300 220)"
+      ><rect
+        x="123"
+        y="90"
+        width="365"
+        height="264"
+        rx="18"
+        stroke="#ce855c"
+        stroke-width="2"
+        fill="url(#glass)"></rect></g
+    >
+    <rect
+      x="109"
+      y="97"
+      width="382"
+      height="249"
+      rx="17"
+      stroke="url(#copper)"
+      stroke-width="3"
+      fill="url(#glass)"></rect>
+    <text x="139" y="144" font-size="20" fill="#ffb487">SQL</text><text x="396" y="144" font-size="18"
+      >Fiszka</text
+    >
+    <path d="M139 166h321" stroke="#926149"></path>
+    <g text-anchor="middle" font-size="31">
+      <g id="question"><text x="300" y="233">Jak połączyć</text><text x="300" y="275">dwie tabele?</text></g
+      >
+      <g id="answer" display="none"
+        ><text x="300" y="235" fill="#ffb47d" font-size="42">JOIN</text><text x="300" y="280" font-size="21"
+          >ON a.id = b.id</text
+        ></g
+      >
+    </g></g
+  >
+</svg>
+<button class="pill flip" aria-live="polite">Pokaż odpowiedź</button>
+<style>
+  .flip {
+    display: flex;
+    margin: 0 auto;
+    border: 1px solid #ff9667;
+  }
+</style>
+<script>
+  const flip = document.querySelector<HTMLButtonElement>('.flip')!;
+  let answer = false;
+  flip.addEventListener('click', () => {
+    answer = !answer;
+    document.querySelector('#question')!.setAttribute('display', answer ? 'none' : 'inline');
+    document.querySelector('#answer')!.setAttribute('display', answer ? 'inline' : 'none');
+    document.querySelector('.case-art svg')!.setAttribute('aria-label', answer ? 'Odpowiedź. JOIN z warunkiem połączenia ON a.id = b.id.' : 'Pytanie z SQL. Jak połączyć dwie tabele?');
+    flip.textContent = answer ? 'Wróć do pytania' : 'Pokaż odpowiedź';
+  });
+</script>

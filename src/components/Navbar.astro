@@ -1,84 +1,20 @@
 ---
-const navLinks = [
-  { href: '/ds_ai_portfolio/#o-mnie', label: 'O mnie' },
-  { href: '/ds_ai_portfolio/#projekty', label: 'Projekty' },
-  { href: '/ds_ai_portfolio/#umiejetnosci', label: 'Umiejętności' },
-  { href: '/ds_ai_portfolio/#certyfikaty', label: 'Certyfikaty' },
-  { href: '/ds_ai_portfolio/#kontakt', label: 'Kontakt' },
-];
+import Brand from './Brand.astro';
 ---
 
-<nav
-  id="navbar"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-primary/80 backdrop-blur-md border-b border-gray-800/50"
->
-  <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
-    <a href="/ds_ai_portfolio/" class="text-xl font-bold text-white hover:text-accent transition-colors">
-      GC<span class="text-accent">.</span>
-    </a>
-
-    <!-- Desktop -->
-    <ul class="hidden md:flex items-center gap-6">
-      {navLinks.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            class="text-sm text-gray-400 hover:text-white transition-colors"
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <!-- Mobile toggle -->
-    <button
-      id="menu-toggle"
-      class="md:hidden p-2 text-gray-400 hover:text-white transition-colors"
-      aria-label="Otwórz menu"
-    >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
-  </div>
-
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-primary/95 backdrop-blur-md border-b border-gray-800">
-    <ul class="flex flex-col items-center gap-4 py-6">
-      {navLinks.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            class="mobile-link text-gray-400 hover:text-white transition-colors"
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</nav>
-
-<script>
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const menuIcon = document.getElementById('menu-icon');
-
-  toggle?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    if (isOpen) {
-      menuIcon?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-    } else {
-      menuIcon?.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-    }
-  });
-
-  document.querySelectorAll('.mobile-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      menu?.classList.add('hidden');
-      menuIcon?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-    });
-  });
-</script>
+<header id="start">
+  <Brand /><nav>
+    <a href="/ds_ai_portfolio/#profil">O mnie</a><a href="/ds_ai_portfolio/#projekty">Projekty</a><a
+      href="/ds_ai_portfolio/#technologie">Kompetencje</a
+    ><a href="/ds_ai_portfolio/#certyfikaty">Certyfikaty</a>
+  </nav><a class="pill" href="/ds_ai_portfolio/#kontakt"
+    >Kontakt <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg
+    ></a>
+</header>

@@ -1,0 +1,211 @@
+---
+import Material from './Material.astro';
+import Listings from './Listings.astro';
+import Editor from './Editor.astro';
+---
+
+<svg id="sculpture" viewBox="0 0 640 540" role="img" aria-labelledby="processTitle"
+  ><title id="processTitle">
+    Rynek pracy. Przykładowe oferty z obszarów Python, SQL i BI przechodzą standaryzację w ETL i trafiają do
+    REST API. Schemat poglądowy.
+  </title><Material /><Listings /><Editor /><g id="other" display="none">
+    <defs>
+      <linearGradient id="top" x2="1" y2="1"
+        ><stop stop-color="#7a4231"></stop><stop offset=".45" stop-color="#2a2223"></stop><stop
+          offset="1"
+          stop-color="#493028"></stop></linearGradient
+      >
+      <linearGradient id="edge"
+        ><stop stop-color="#ffab70"></stop><stop offset=".22" stop-color="#74331e"></stop><stop
+          offset=".49"
+          stop-color="#f79559"></stop><stop offset=".51" stop-color="#663022"></stop><stop
+          offset=".84"
+          stop-color="#311f1e"></stop><stop offset="1" stop-color="#d66336"></stop></linearGradient
+      >
+      <linearGradient id="trace"
+        ><stop stop-color="#ffad75" stop-opacity="0"></stop><stop offset=".48" stop-color="#ffab72"
+        ></stop><stop offset="1" stop-color="#ffad75" stop-opacity="0"></stop></linearGradient
+      >
+      <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse"
+        ><path d="M0 12L24 0 48 12 24 24Z" fill="none" stroke="#f5a67c" opacity=".19"></path><circle
+          cx="24"
+          r="1.6"
+          fill="#ffb479"></circle></pattern
+      >
+      <path id="tile" d="M-145 5Q-155 0-145-5L-10-73Q0-78 10-73L145-5Q155 0 145 5L10 73Q0 78-10 73Z"></path>
+      <g id="layer"
+        ><use href="#tile" y="24" fill="#0b0c0f" stroke="#f87b3b"></use><path
+          d="M-150 0v19q0 4 5 6l135 68q10 5 20 0l135-68q5-2 5-6V0Z"
+          fill="url(#edge)"
+          stroke="#ff9d67"></path>
+        <use href="#tile" y="10" stroke="#ffbb74" stroke-width="2" fill="none"></use><use
+          href="#tile"
+          fill="url(#top)"
+          stroke="#ffbb86"
+          stroke-width="2"></use><use href="#tile" fill="url(#grid)"></use><use
+          href="#tile"
+          transform="scale(.86)"
+          fill="none"
+          stroke="#ffb88a"
+          opacity=".56"></use>
+        <g stroke="#ffebce" stroke-width="3"><path d="M94 41l8-4m6-3 8-4m6-3 8-4"></path></g></g
+      >
+    </defs><path d="M8 140l104 52h60l148 74 148-74h60l104-52" stroke="url(#trace)" opacity=".37" fill="none"
+    ></path><path
+      d="M8 155l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 170l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 185l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 200l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 215l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 230l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 245l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 260l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 275l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><path
+      d="M8 290l104 52h60l148 74 148-74h60l104-52"
+      stroke="url(#trace)"
+      opacity=".37"
+      fill="none"></path><g transform="translate(320 99)"
+      ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
+        ><path d="M-126 0l-47 -26h-127"></path><circle cx="-126" r="4" fill="#ffac68"></circle></g
+      ></g
+    ><g text-anchor="start"
+      ><text x="18" y="57" fill="#fcb389" font-family="Consolas,monospace" font-size="18">01</text><text
+        x="18"
+        y="102"
+        font-size="23"
+        font-weight="650"
+        fill="#fff3e7"
+        id="step0">Oferty</text
+      ><text x="18" y="128" font-size="18" fill="#dfc7ba" id="tool0">Dane źródłowe</text></g
+    ><g transform="translate(320 206)"
+      ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
+        ><path d="M126 0l47 -26h127"></path><circle cx="126" r="4" fill="#ffac68"></circle></g
+      ></g
+    ><g text-anchor="end"
+      ><text x="622" y="164" fill="#fcb389" font-family="Consolas,monospace" font-size="18">02</text><text
+        x="622"
+        y="209"
+        font-size="23"
+        font-weight="650"
+        fill="#fff3e7"
+        id="step1">Kolejka</text
+      ><text x="622" y="235" font-size="18" fill="#dfc7ba" id="tool1">Redis · Dramatiq</text></g
+    ><g transform="translate(320 313)"
+      ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
+        ><path d="M-126 0l-47 -26h-127"></path><circle cx="-126" r="4" fill="#ffac68"></circle></g
+      ></g
+    ><g text-anchor="start"
+      ><text x="18" y="271" fill="#fcb389" font-family="Consolas,monospace" font-size="18">03</text><text
+        x="18"
+        y="316"
+        font-size="23"
+        font-weight="650"
+        fill="#fff3e7"
+        id="step2">Baza</text
+      ><text x="18" y="342" font-size="18" fill="#dfc7ba" id="tool2">PostgreSQL</text></g
+    ><g transform="translate(320 420)"
+      ><use href="#layer"></use><g stroke="#ffbe92" fill="none"
+        ><path d="M126 0l47 -26h127"></path><circle cx="126" r="4" fill="#ffac68"></circle></g
+      ></g
+    ><g text-anchor="end"
+      ><text x="622" y="378" fill="#fcb389" font-family="Consolas,monospace" font-size="18">04</text><text
+        x="622"
+        y="423"
+        font-size="23"
+        font-weight="650"
+        fill="#fff3e7"
+        id="step3">REST API</text
+      ><text x="622" y="449" font-size="18" fill="#dfc7ba" id="tool3">FastAPI</text></g
+    ><g stroke="#ffe0bd" stroke-width="3" stroke-linejoin="round" fill="#3c2824">
+      <g transform="translate(320 87)"
+        ><path d="M-42-9v37h62m-52-46v37h62m-52-49h62V9h-62Z"></path><path d="M-12-19h42m-42 9h30m-30 9h21"
+        ></path></g
+      >
+      <g transform="translate(320 198)"
+        ><path d="M-44-13h88v14h-88Zm0 24h88v14h-88Z"></path><path d="M-34-6h10m-10 24h10M4-6h30M4 18h30"
+        ></path></g
+      >
+      <g id="database" transform="translate(320 310)"
+        ><path d="M-36-17v36a36 12 0 0 0 72 0v-36Z"></path><ellipse cy="-17" rx="36" ry="12"></ellipse><path
+          d="M-36 1a36 12 0 0 0 72 0"></path></g
+      >
+      <path
+        id="outIcon"
+        d="M299 404l-23 16 23 16m42-32 23 16-23 16m-14-42-14 52"
+        stroke-width="5"
+        fill="none"></path><path
+        id="docIcon"
+        visibility="hidden"
+        d="M298 281h30l14 14v42h-44Zm30 0v14h14m-35 12h26m-26 10h26"></path></g
+    ><path d="M208 135v321" stroke="#ff9957" opacity=".45"></path><path
+      d="M208 135v321"
+      class="packet"
+      style="animation-delay:0.0s"
+      stroke="#ffce96"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="7 100"></path><path d="M197 130v321" stroke="#ff9957" opacity=".45"></path><path
+      d="M197 130v321"
+      class="packet"
+      style="animation-delay:0.77s"
+      stroke="#ffce96"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="7 100"></path><path d="M186 125v321" stroke="#ff9957" opacity=".45"></path><path
+      d="M186 125v321"
+      class="packet"
+      style="animation-delay:0.24s"
+      stroke="#ffce96"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="7 100"></path><path d="M432 135v321" stroke="#ff9957" opacity=".45"></path><path
+      d="M432 135v321"
+      class="packet"
+      style="animation-delay:0.0s"
+      stroke="#ffce96"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="7 100"></path><path d="M443 130v321" stroke="#ff9957" opacity=".45"></path><path
+      d="M443 130v321"
+      class="packet"
+      style="animation-delay:0.77s"
+      stroke="#ffce96"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="7 100"></path><path d="M454 125v321" stroke="#ff9957" opacity=".45"></path><path
+      d="M454 125v321"
+      class="packet"
+      style="animation-delay:0.24s"
+      stroke="#ffce96"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="7 100"></path></g
+  ></svg
+>

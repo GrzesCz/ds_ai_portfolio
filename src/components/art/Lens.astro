@@ -1,0 +1,47 @@
+---
+import Material from './Material.astro';
+---
+
+<svg
+  viewBox="0 0 600 440"
+  role="img"
+  aria-label="Dyktowanie notatki w Lens System. Fala dźwiękowa zmienia się w wiersze tekstu."
+>
+  <Material />
+  <path d="M22 20h556v400H22z" fill="url(#dots)"></path>
+  <ellipse cx="300" cy="220" rx="270" ry="206" fill="url(#warm)"></ellipse>
+  <g fill="#fff3e5" font-weight="650">
+    <path
+      d="M65 131V70h63m345 0h62v61M65 309v61h63m345 0h62v-61"
+      fill="none"
+      stroke="#ba7251"
+      stroke-width="2"></path>
+    <text x="100" y="118" fill="#ffc795" font-size="21">Dyktowanie</text>
+    <path
+      d="M78 220 Q300-8 522 220 Q300 448 78 220Z"
+      stroke="url(#copper)"
+      stroke-width="3"
+      fill="url(#glass)"></path>
+    <circle cx="300" cy="220" r="105" fill="#16161a" stroke="#ab6844" stroke-width="2"></circle>
+    {
+      Array.from({ length: 48 }, (_, i) => {
+        const a = (i * Math.PI) / 24;
+        return (
+          <path
+            d={`M${300 + 78 * Math.sin(a)} ${220 + 78 * Math.cos(a)}l${7 * Math.sin(a)} ${7 * Math.cos(a)}`}
+            stroke="#bc754e"
+            stroke-width="2"
+          />
+        );
+      })
+    }
+    <g stroke-linecap="round" stroke="#ffb485" stroke-width="5">
+      {
+        [8, 14, 25, 11, 30, 18, 8, 36, 49, 23, 10, 27, 65, 41, 20, 27, 15, 7, 24, 17, 9].map((h, i) => (
+          <path d={`M${175 + i * 10} ${220 - h}v${2 * h}`} />
+        ))
+      }
+      <path d="M396 205h48m-48 15h79m-79 15h38" stroke-width="4"></path>
+    </g><text x="395" y="343" font-size="21" fill="#ffc795">Notatka</text></g
+  >
+</svg>
