@@ -1,5 +1,7 @@
 # Product Requirements Document (PRD)
 
+> Dokument archiwalny z etapu planowania. Aktualną strukturę projektu i instrukcje opisuje [README](README.md).
+
 ## 1. Metryka Projektu
 - **Nazwa projektu:** Portfolio Grzegorza Czopińskiego
 - **Rola:** Data Scientist & AI Engineer

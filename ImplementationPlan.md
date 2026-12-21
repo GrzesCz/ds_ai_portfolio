@@ -1,5 +1,7 @@
 # Szczegółowy Plan Implementacji (Implementation Plan)
 
+> Dokument archiwalny z etapu planowania. Aktualną strukturę projektu i instrukcje opisuje [README](README.md).
+
 Projekt: Portfolio Grzegorza Czopińskiego (Data Scientist & AI Engineer)
 
 Ten dokument to instrukcja "krok po kroku", jak zaimplementować portfolio na podstawie wymagań opisanych w `PRD.md` i stosu technologicznego opisanego w `TechStack.md`.

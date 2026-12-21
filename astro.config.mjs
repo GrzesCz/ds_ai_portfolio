@@ -1,7 +1,8 @@
+import { site, base } from './site.config.mjs';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://GrzesCz.github.io',
-  base: '/ds_ai_portfolio',
+  site,
+  base,
   output: 'static',
 });

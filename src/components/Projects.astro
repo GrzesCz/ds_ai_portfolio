@@ -1,4 +1,5 @@
 ---
+import { projectURL } from '../lib/links';
 import { projects } from '../data/projects';
 import Scribe from './art/Scribe.astro';
 import Optics from './art/Optics.astro';
@@ -33,7 +34,7 @@ const catalog = projects.filter((project) => project.placement === 'catalog');
               <small>{stack}</small>
             </>
             <div class="row">
-              <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>
+              <a href={projectURL(slug)}>
                 Zobacz projekt <span class="sr-only">{name}</span> →
               </a>
               {slug === 'lens-scribe' && <a href="#certyfikaty">Wyróżnienie ↓</a>}
@@ -60,7 +61,7 @@ const catalog = projects.filter((project) => project.placement === 'catalog');
           </p>
           <small>{stack}</small>
           <div class="row">
-            <a href={'/ds_ai_portfolio/projects/' + slug + '/'}>Zobacz projekt {name} →</a>
+            <a href={projectURL(slug)}>Zobacz projekt {name} →</a>
           </div>
         </div>
       </details>

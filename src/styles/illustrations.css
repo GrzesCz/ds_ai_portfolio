@@ -1,0 +1,249 @@
+.map .route {
+  stroke-dasharray: 20 0;
+  transition: stroke-dasharray 0.38s ease;
+  animation: travel 2.3s linear infinite paused;
+}
+.work:is(:hover, :focus-within) .route {
+  stroke-dasharray: 12 8;
+  animation-play-state: running;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -80;
+  }
+}
+.running .packet {
+  animation: send 2.36s linear 1;
+  filter: drop-shadow(0 0 4px #ff7029);
+}
+@keyframes send {
+  to {
+    stroke-dashoffset: -107;
+  }
+}
+.spark {
+  stroke: #ffe4b9;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 94;
+  fill: none;
+  stroke-dashoffset: -45;
+}
+.running .spark {
+  animation: merge 3.43s linear 1;
+  filter: drop-shadow(0 0 4px #ff8c43);
+}
+@keyframes merge {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+#flyer .proof {
+  transform: translate(78px, 11px) rotate(6deg) scale(0.93);
+  transform-origin: 176px 237px;
+}
+#flyer .board {
+  transform: rotate(-4deg);
+  transform-origin: 176px 237px;
+}
+#flyer .cocoa,
+#flyer .eggs {
+  transform: translateX(-109px);
+}
+#flyer .water {
+  transform: translateX(218px);
+}
+#flyer .pointer12 {
+  transform: translate(250px, -10px);
+}
+#flyer .progress12 {
+  stroke-dasharray: 145;
+}
+.running #flyer .board .water,
+.running #flyer .pointer12,
+.running #flyer .board .eggs,
+.running #flyer .board .cocoa,
+.running #flyer .proof,
+.running #flyer .progress12,
+.running #flyer .export12 {
+  animation: move12 7s ease-in-out 1;
+}
+.running #flyer .board .water {
+  transform-origin: 67px 344px;
+}
+.running #flyer .board .eggs,
+.running #flyer .board .cocoa {
+  animation-name: shift12;
+}
+.running #flyer .pointer12 {
+  animation-name: cursor12;
+}
+.running #flyer .proof {
+  animation-name: print12;
+}
+.running #flyer .progress12 {
+  animation-name: bar12;
+}
+.running #flyer .export12 {
+  animation-name: badge12;
+}
+@keyframes move12 {
+  0%,
+  13% {
+    transform: none;
+  }
+  19% {
+    transform: translateY(-28px) rotate(-6deg) scale(1.09);
+  }
+  38% {
+    transform: translate(218px, -28px) rotate(4deg) scale(1.09);
+  }
+  44%,
+  100% {
+    transform: translateX(218px);
+  }
+}
+@keyframes cursor12 {
+  0% {
+    transform: translate(-57px, -97px);
+  }
+  13% {
+    transform: none;
+  }
+  19% {
+    transform: translateY(-28px);
+  }
+  38% {
+    transform: translate(218px, -28px);
+  }
+  44% {
+    transform: translateX(218px);
+  }
+  57%,
+  100% {
+    transform: translate(300px, 84px);
+  }
+}
+@keyframes shift12 {
+  0%,
+  19% {
+    transform: none;
+  }
+  37%,
+  100% {
+    transform: translateX(-109px);
+  }
+}
+@keyframes print12 {
+  0%,
+  57% {
+    transform: rotate(-4deg) scale(0.99);
+  }
+  76%,
+  100% {
+    transform: translate(78px, 11px) rotate(6deg) scale(0.93);
+  }
+}
+@keyframes bar12 {
+  0%,
+  56% {
+    stroke-dashoffset: 145;
+  }
+  75%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes badge12 {
+  0%,
+  43% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  52%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.running #sculpture * {
+  animation-fill-mode: both !important;
+}
+.hold #sculpture * {
+  animation-play-state: paused !important;
+}
+.running #sculpture .spark,
+.running #sculpture .packet {
+  animation-fill-mode: none !important;
+}
+.work .optics {
+  aspect-ratio: 600/440;
+  background: #0b222a;
+}
+.work .roster20 {
+  aspect-ratio: 600/440;
+  background: transparent;
+  scroll-margin-top: 12vh;
+}
+.roster20 .float20 {
+  transform: translate(7px, -12px);
+}
+.roster20 .key20 {
+  position: absolute;
+  left: 58.3%;
+  top: 61.5%;
+  width: 14%;
+  min-width: 44px;
+  height: 17%;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  touch-action: manipulation;
+}
+.roster20 .key20:focus-visible {
+  outline: 2px solid #fff2dd;
+  outline-offset: 1px;
+}
+.roster20 .status20 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.roster20:not(.scheduled20) .workday20,
+.roster20.scheduled20 .leave20 {
+  display: none;
+}
+.roster20.scheduled20 .float20 {
+  transform: translate(0, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roster20 .float20 {
+    transition: transform 0.35s cubic-bezier(0.15, 0.7, 0.25, 1.3);
+  }
+  .roster20:has(.key20:hover) .float20 {
+    transform: translate(9px, -16px);
+  }
+  .roster20.scheduled20:has(.key20:hover) .float20 {
+    transform: translate(2px, -4px);
+  }
+  .roster20:has(.key20:active) .float20 {
+    transform: translate(-2px, 4px);
+    transition-duration: 0.08s;
+  }
+}
+.specs17 {
+  transform-origin: 300px 220px;
+  transform: rotate(-9deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .specs17 {
+    transition: transform 0.75s cubic-bezier(0.22, 0.7, 0.24, 1);
+  }
+  .work:is(:hover, :focus-within) .specs17 {
+    transform: translateY(19px) rotate(3deg);
+  }
+}

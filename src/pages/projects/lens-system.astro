@@ -1,12 +1,12 @@
 ---
+import { projectURL } from '../../lib/links';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Lens.astro';
 ---
 
 <ProjectLayout
   slug="lens-system"
-  first="LENS"
-  last="System"
+  inDevelopment
   lead="Projektuję następcę aplikacji dla gabinetu okulistycznego. Zaczynam od formularza, w którym lekarz dokumentuje wizytę."
   problem="Starsza aplikacja łączy rejestrację, dokumentację i rozliczenia. Przy jej przebudowie trzeba zachować kolejność czynności, do której przyzwyczaił się personel."
   solution="Przygotowuję interaktywny prototyp. Na nim porównuję warianty formularza, podział informacji między prawe i lewe oko oraz sposób przechodzenia między polami."
@@ -29,8 +29,9 @@ import Artwork from '../../components/art/Lens.astro';
   <Artwork />
   <section slot="evidence" class="case-section">
     <h3>Powiązane projekty</h3><div class="row">
-      <a href="/ds_ai_portfolio/projects/lens-scribe/">LENS Scribe →</a><a
-        href="/ds_ai_portfolio/projects/gabinet-okulistyczny/">Pierwszy system gabinetowy →</a>
+      <a href={projectURL('lens-scribe')}>LENS Scribe →</a><a href={projectURL('gabinet-okulistyczny')}
+        >Pierwszy system gabinetowy →</a
+      >
     </div>
   </section>
 </ProjectLayout>

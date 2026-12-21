@@ -1,13 +1,14 @@
 ---
+import { url } from '../lib/links';
 import Brand from './Brand.astro';
 ---
 
 <header id="start">
   <Brand /><nav>
-    <a href="/ds_ai_portfolio/#profil">O mnie</a><a href="/ds_ai_portfolio/#projekty">Projekty</a><a
-      href="/ds_ai_portfolio/#technologie">Kompetencje</a
-    ><a href="/ds_ai_portfolio/#certyfikaty">Certyfikaty</a>
-  </nav><a class="pill" href="/ds_ai_portfolio/#kontakt"
+    <a href={url('#profil')}>O mnie</a><a href={url('#projekty')}>Projekty</a><a href={url('#technologie')}
+      >Kompetencje</a
+    ><a href={url('#certyfikaty')}>Certyfikaty</a>
+  </nav><a class="pill" href={url('#kontakt')}
     >Kontakt <svg
       aria-hidden="true"
       viewBox="0 0 24 24"

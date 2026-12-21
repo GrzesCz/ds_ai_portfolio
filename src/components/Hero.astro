@@ -1,14 +1,9 @@
 ---
-import { projects } from '../data/projects';
+import ExternalArrow from './ExternalArrow.astro';
+import '../styles/hero.css';
+import { projectURL, brochureURL, linkedin } from '../lib/links';
+import { slides } from '../data/projects';
 import Showcase from './art/Showcase.astro';
-const blurbs = {
-  'etl-rynek-pracy': 'Kilka tysięcy ofert dziennie w jednym formacie.',
-  'flyer-engine': 'Skład gazetki w 10 minut przy gotowych zdjęciach.',
-  payslipper: 'Od arkusza do wysyłki pasków płac w kilka minut.',
-};
-const slides = projects
-  .filter((p) => p.placement === 'hero')
-  .map(({ name, status, slug, layer }) => ({ name, status, slug, layer, blurb: blurbs[slug] }));
 ---
 
 <section class="hero">
@@ -29,33 +24,25 @@ const slides = projects
           stroke-linecap="round"
           stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"></path></svg
         ></a
-      ><a href="https://www.linkedin.com/in/grzegorz-czopi%C5%84ski-6878a133a/"
-        >LinkedIn <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          stroke-linecap="round"
-          stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg
-        ></a
-      >
+      ><a href={linkedin}>LinkedIn <ExternalArrow /></a>
     </div>
   </div>
   <div class="showcase" data-slides={JSON.stringify(slides)}>
     {slides.map(({ slug }) => <span class="slide-anchor" aria-hidden="true" id={'projekt-' + slug} />)}
     <div class="legend" aria-live="polite" aria-atomic="true">
       <small
-        ><span id="num">01 / 03</span> &nbsp; · &nbsp; <span id="status">{slides[0].status}</span></small
+        ><span id="num">01 / {String(slides.length).padStart(2, '0')}</span> &nbsp; · &nbsp; <span
+          id="status">{slides[0].status}</span
+        ></small
       ><h2 id="caption" class="projectName">{slides[0].name}</h2><p id="blurb">
         {slides[0].blurb}
       </p>
     </div><div class="art"><Showcase /></div><div class="tools">
       <div class="caseLinks">
-        <a id="openCase" href={'/ds_ai_portfolio/projects/' + slides[0].slug + '/'}>Poznaj projekt →</a><a
+        <a id="openCase" href={projectURL(slides[0].slug)}>Poznaj projekt →</a><a
           id="leaf"
           hidden
-          href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">Prospekt →</a
+          href={brochureURL}>Prospekt →</a
         >
       </div><div class="controls">
         <button aria-label="Poprzedni projekt" id="prev"
@@ -92,127 +79,11 @@ const slides = projects
       </div>
     </div>
   </div>
+  <noscript>
+    {slides.slice(1).map(({ slug, name }) => <a href={projectURL(slug)}>{name} →</a>)}
+  </noscript>
 </section>
-<script is:inline type="module">
-  const $ = (id) => document.getElementById(id),
-    motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let mode = 0,
-    run = true,
-    visible = false,
-    finished = false,
-    epoch = 0;
-  const slides = JSON.parse(document.querySelector('.showcase').dataset.slides);
-  const payroll = [
-    ['Arkusz', 'Excel'],
-    ['Dane', 'Pandas'],
-    ['Paski', 'Pliki PDF'],
-    ['Wysyłka', 'SMTP'],
-  ];
-  payroll.forEach(([step, tool], i) => {
-    $('step' + i).textContent = step;
-    $('tool' + i).textContent = tool;
-  });
-  $('outIcon').setAttribute('d', 'M286 399h68v42h-68ZM286 399l34 26 34-26');
-  $('database').setAttribute('visibility', 'hidden');
-  $('docIcon').setAttribute('visibility', 'visible');
-  const root = document.documentElement;
-  function refresh() {
-    root.classList.toggle('hold', !run || !visible || document.hidden);
-    const label = finished ? 'Odtwórz ponownie' : run ? 'Wstrzymaj animację' : 'Wznów animację';
-    $('pause').setAttribute('aria-label', label);
-    $('pause').title = label;
-    $('pause')
-      .querySelector('path')
-      .setAttribute(
-        'd',
-        finished ? 'M5 8a8 8 0 1 1-1 7M5 3v6h6' : run ? 'M9 5v14m6-14v14' : 'M7 4v16l12-8Z',
-      );
-  }
-  function cycle() {
-    const id = ++epoch;
-    root.classList.remove('running');
-    $('sculpture').getBoundingClientRect();
-    finished = false;
-    $('pause').hidden = motion.matches;
-    $('pause').style.display = motion.matches ? 'none' : '';
-    refresh();
-    if (motion.matches) return;
-    root.classList.add('running');
-    const animations = $('sculpture').getAnimations({ subtree: true });
-    Promise.all(animations.map((a) => a.finished))
-      .then(() => {
-        if (id === epoch) {
-          finished = true;
-          refresh();
-        }
-      })
-      .catch(() => {});
-  }
-  function change(delta) {
-    mode = (mode + delta + slides.length) % slides.length;
-    const { layer, name, slug, blurb, status } = slides[mode];
-    for (const slide of slides)
-      $(slide.layer).setAttribute('display', slide.layer === layer ? 'inline' : 'none');
-    $('caption').textContent = name;
-    $('status').textContent = status;
-    $('blurb').textContent = blurb;
-    $('leaf').hidden = layer !== 'flyer';
-    $('openCase').href = '/ds_ai_portfolio/projects/' + slug + '/';
-    $('processTitle').textContent = name + '. ' + blurb;
-    $('num').textContent =
-      String(mode + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-    cycle();
-  }
-  $('prev').onclick = () => change(-1);
-  $('next').onclick = () => change(1);
-  $('pause').onclick = () => {
-    if (finished) {
-      run = true;
-      cycle();
-    } else {
-      run = !run;
-      refresh();
-    }
-  };
-  motion.onchange = () => {
-    run = true;
-    cycle();
-  };
-  document.addEventListener('visibilitychange', refresh);
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    refresh();
-  }).observe($('sculpture'));
-  refresh();
-
-  function fitCaption() {
-    const box = document.querySelector('.legend'),
-      measure = box.cloneNode(true);
-    measure.removeAttribute('aria-live');
-    measure.setAttribute('aria-hidden', 'true');
-    measure.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
-    measure.style.cssText =
-      'position:absolute;visibility:hidden;pointer-events:none;inset:auto;left:0;width:' +
-      box.offsetWidth +
-      'px';
-    box.after(measure);
-    let height = 0;
-    for (const item of slides) {
-      measure.querySelector('small span:last-child').textContent = item.status;
-      measure.querySelector('h2').textContent = item.name;
-      measure.querySelector('p').textContent = item.blurb;
-      height = Math.max(height, measure.offsetHeight);
-    }
-    measure.remove();
-    box.style.minHeight = height + 'px';
-  }
-  document.fonts.ready.then(fitCaption);
-  addEventListener('resize', fitCaption);
-  function selectLinkedProject() {
-    const linked = slides.findIndex(({ slug }) => location.hash === '#projekt-' + slug);
-    if (linked >= 0) change(linked - mode);
-    else if (!epoch) change(0);
-  }
-  selectLinkedProject();
-  addEventListener('hashchange', selectLinkedProject);
+<script>
+  import { initCarousel } from '../scripts/carousel';
+  initCarousel(document.querySelector<HTMLElement>('.showcase')!);
 </script>

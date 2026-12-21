@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Playwright and local prototypes
+.visual-reference/
+.visual-baseline/
+test-results/
+playwright-report/
+/warianty-portfolio/
+/bypass_build.ps1
+/serve.py

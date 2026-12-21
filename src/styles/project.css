@@ -6,7 +6,7 @@
   padding: clamp(1.6rem, 4vw, 5rem) 0 clamp(3rem, 6vw, 7rem);
 }
 .back {
-  color: #bfc0c4;
+  color: var(--text);
   margin-bottom: clamp(2rem, 4vw, 5rem);
 }
 .case-heading .meta {
@@ -19,6 +19,10 @@
 .case-heading p {
   font-size: clamp(1.04rem, 1.35vw, 1.35rem);
   max-width: 42ch;
+}
+.case-heading .period {
+  color: var(--heading-accent);
+  font-size: 1rem;
 }
 .case-heading .row {
   margin-top: 32px;
@@ -150,6 +154,10 @@
   .case-list dl > div {
     grid-template-columns: 1fr;
     gap: 0.3em;
+  }
+  .case-heading .period {
+    color: var(--heading-accent);
+    font-size: 1rem;
   }
   .case-heading .row {
     gap: 16px;

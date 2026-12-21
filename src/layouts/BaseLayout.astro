@@ -1,8 +1,9 @@
 ---
+import { url } from '../lib/links';
 import Navbar from '../components/Navbar.astro';
 import Contact from '../components/Contact.astro';
 import '../styles/global.css';
-import '../styles/refinements.css';
+import '../styles/illustrations.css';
 
 interface Props {
   title: string;
@@ -16,7 +17,7 @@ const {
   description = 'Grzegorz Czopiński — Data Engineering, BI i AI. Projekty z zakresu analizy danych i automatyzacji pracy z dokumentami.',
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/ds_ai_portfolio/portfolio-og.png', Astro.site);
+const ogImage = new URL(url('portfolio-og.png'), Astro.site);
 ---
 
 <!doctype html>
@@ -46,8 +47,8 @@ const ogImage = new URL('/ds_ai_portfolio/portfolio-og.png', Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href="/ds_ai_portfolio/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/ds_ai_portfolio/fonts/fonts.css" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="stylesheet" href={url('fonts/fonts.css')} />
     <title>{title}</title>
   </head>
   <body>

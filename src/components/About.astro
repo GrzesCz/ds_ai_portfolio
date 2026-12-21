@@ -1,10 +1,15 @@
+---
+import ExternalArrow from './ExternalArrow.astro';
+import { url, linkedin } from '../lib/links';
+---
+
 <section class="block bio" id="profil">
   <img
     class="face"
     width="419"
     height="489"
     loading="lazy"
-    src="/ds_ai_portfolio/portret.webp"
+    src={url('portret.webp')}
     alt="Grzegorz Czopiński"
   /><div>
     <div class="meta" id="o-mnie">01 / O mnie i doświadczenie</div><h2>
@@ -22,16 +27,6 @@
         Pracę zaczynam od tego, jak użytkownik wykonuje zadanie. Potem projektuję aplikację, testuję ją i
         wdrażam na serwerze.
       </dd>
-    </dl><a href="https://www.linkedin.com/in/grzegorz-czopi%C5%84ski-6878a133a/"
-      >Mój profil na LinkedIn <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        stroke-linecap="round"
-        stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg
-      ></a
-    >
+    </dl><a href={linkedin}>Mój profil na LinkedIn <ExternalArrow /></a>
   </div>
 </section>

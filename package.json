@@ -10,10 +10,23 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:site": "node scripts/check-site.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test:baseline": "playwright test visual.spec.mjs",
+    "test": "playwright test",
+    "verify": "npm run check && npm run build && npm run check:site && npm test"
   },
   "dependencies": {
     "astro": "^6.0.3"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
+  }
 }

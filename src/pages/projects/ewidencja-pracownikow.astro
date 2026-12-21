@@ -4,8 +4,6 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Timesheet.astro';
 const project = {
   slug: 'ewidencja-pracownikow' as const,
-  first: 'Ewidencja',
-  last: 'pracowników',
   lead: 'Sześć sklepów, osobne grafiki i wspólna lista płac. System łączy planowanie zmian, rozliczanie godzin i obsługę umów.',
   problem:
     'Zmiany, urlopy i terminy badań były zapisane w różnych miejscach. Przy układaniu grafiku trzeba było ręcznie sprawdzać, czy dana osoba może pracować.',
@@ -37,7 +35,13 @@ const roles = [
 ];
 ---
 
-<ProjectLayout {...project} {features} {techDetails} {roles}>
+<ProjectLayout
+  demoHint="Naciśnij klawisz „Urlop” i sprawdź sumę godzin w tygodniu."
+  {...project}
+  {features}
+  {techDetails}
+  {roles}
+>
   <Artwork />
   <Evidence
     slot="evidence"

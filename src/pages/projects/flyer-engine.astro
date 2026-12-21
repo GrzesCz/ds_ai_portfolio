@@ -1,11 +1,10 @@
 ---
+import { brochureURL } from '../../lib/links';
 import Evidence from '../../components/Evidence.astro';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Artwork from '../../components/art/Flyer.astro';
 const project = {
   slug: 'flyer-engine' as const,
-  first: 'Flyer',
-  last: 'Engine',
   lead: 'Ceny z systemu sklepu trafiają do gotowej gazetki. Operator układa produkty, a FlyerEngine przygotowuje broszurę i plakaty A3.',
   problem:
     'Co dwa tygodnie grafik przepisywał dziesiątki cen do programu graficznego. Przy zmianie ceny musiał ponownie otworzyć projekt i odszukać właściwy produkt.',
@@ -53,7 +52,15 @@ const plannedItems = [
 ];
 ---
 
-<ProjectLayout {...project} {features} {techDetails} {roles} {completedItems} {plannedItems}>
+<ProjectLayout
+  brochure={brochureURL}
+  {...project}
+  {features}
+  {techDetails}
+  {roles}
+  {completedItems}
+  {plannedItems}
+>
   <Artwork />
   <Evidence
     slot="evidence"

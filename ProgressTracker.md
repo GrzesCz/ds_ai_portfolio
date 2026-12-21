@@ -1,5 +1,7 @@
 # Dziennik Postępu Prac (Progress Tracker)
 
+> Dokument archiwalny z etapu planowania. Aktualną strukturę projektu i instrukcje opisuje [README](README.md).
+
 Dokument służy do bieżącego śledzenia statusu implementacji poszczególnych faz projektu portfolio Grzegorza Czopińskiego.
 
 ## Status Fazy 0: Dokumentacja 

@@ -57,7 +57,8 @@ import Material from './Material.astro';
     </g></g
   >
 </svg>
-<button class="pill flip" aria-live="polite">Pokaż odpowiedź</button>
+<button type="button" class="pill flip">Pokaż odpowiedź</button>
+<span class="sr-only" role="status" id="card-status"></span>
 <style>
   .flip {
     display: flex;
@@ -67,12 +68,20 @@ import Material from './Material.astro';
 </style>
 <script>
   const flip = document.querySelector<HTMLButtonElement>('.flip')!;
+  const question = document.querySelector('#question')!;
+  const solution = document.querySelector('#answer')!;
+  const card = question.closest('svg')!;
+  const status = document.querySelector('#card-status')!;
   let answer = false;
   flip.addEventListener('click', () => {
     answer = !answer;
-    document.querySelector('#question')!.setAttribute('display', answer ? 'none' : 'inline');
-    document.querySelector('#answer')!.setAttribute('display', answer ? 'inline' : 'none');
-    document.querySelector('.case-art svg')!.setAttribute('aria-label', answer ? 'Odpowiedź. JOIN z warunkiem połączenia ON a.id = b.id.' : 'Pytanie z SQL. Jak połączyć dwie tabele?');
+    question.setAttribute('display', answer ? 'none' : 'inline');
+    solution.setAttribute('display', answer ? 'inline' : 'none');
+    const label = answer
+      ? 'Odpowiedź. JOIN z warunkiem połączenia ON a.id = b.id.'
+      : 'Pytanie z SQL. Jak połączyć dwie tabele?';
+    card.setAttribute('aria-label', label);
+    status.textContent = label;
     flip.textContent = answer ? 'Wróć do pytania' : 'Pokaż odpowiedź';
   });
 </script>

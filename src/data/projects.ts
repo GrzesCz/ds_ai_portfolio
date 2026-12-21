@@ -1,9 +1,10 @@
-export const projects = [
+const records = [
   {
     slug: 'etl-rynek-pracy',
     placement: 'hero',
     layer: 'jobs',
-    name: 'Rynek pracy',
+    blurb: 'Kilka tysięcy ofert dziennie w jednym formacie.',
+    heading: ['Rynek', 'pracy'],
     status: 'GOTOIT · projekt zespołowy',
     period: 'marzec – czerwiec 2025',
     stack: 'Python / Dramatiq / Redis / PostgreSQL',
@@ -15,7 +16,9 @@ export const projects = [
     slug: 'flyer-engine',
     placement: 'hero',
     layer: 'flyer',
-    name: 'FlyerEngine',
+    blurb: 'Skład gazetki w 10 minut przy gotowych zdjęciach.',
+    heading: ['Flyer', 'Engine'],
+    joined: true,
     status: 'Handel · produkcja',
     period: 'od maja 2026',
     stack: 'Python / FastAPI / React / PostgreSQL',
@@ -28,7 +31,8 @@ export const projects = [
     slug: 'payslipper',
     placement: 'hero',
     layer: 'other',
-    name: 'Employee Payslipper',
+    blurb: 'Od arkusza do wysyłki pasków płac w kilka minut.',
+    heading: ['Employee', 'Payslipper'],
     status: 'Płace · projekt komercyjny',
     period: 'czerwiec 2025',
     stack: 'Python / Pandas / Flask',
@@ -39,7 +43,7 @@ export const projects = [
   {
     slug: 'lens-scribe',
     placement: 'featured',
-    name: 'LENS Scribe',
+    heading: ['LENS', 'Scribe'],
     status: 'AI · wdrożony moduł',
     period: 'wrzesień – listopad 2026',
     stack: 'FastAPI / React / PostgreSQL / Playwright',
@@ -50,7 +54,7 @@ export const projects = [
   {
     slug: 'gabinet-okulistyczny',
     placement: 'featured',
-    name: 'Gabinet okulistyczny',
+    heading: ['Gabinet', 'okulistyczny'],
     status: 'Medycyna · produkcja',
     period: 'od 2020',
     stack: 'PHP / MySQL / JavaScript',
@@ -61,7 +65,7 @@ export const projects = [
   {
     slug: 'ewidencja-pracownikow',
     placement: 'featured',
-    name: 'Ewidencja pracowników',
+    heading: ['Ewidencja', 'pracowników'],
     status: 'Kadry · produkcja',
     period: 'od 2023',
     stack: 'PHP / MariaDB / Bootstrap',
@@ -72,7 +76,7 @@ export const projects = [
   {
     slug: 'kopi',
     placement: 'catalog',
-    name: 'System KOPI',
+    heading: ['System', 'KOPI'],
     status: 'GDDKiA · wdrożenie',
     period: 'październik 2018 – czerwiec 2021',
     stack: 'PHP / MySQL / JavaScript',
@@ -83,7 +87,7 @@ export const projects = [
   {
     slug: 'sklep-spozywczy',
     placement: 'catalog',
-    name: 'Pomocnik dla sklepu',
+    heading: ['Pomocnik', 'dla sklepu'],
     status: 'Handel · produkcja',
     period: '2024 – 2025',
     stack: 'PHP / MySQL / OpenAI API',
@@ -93,7 +97,7 @@ export const projects = [
   {
     slug: 'fiszki-system',
     placement: 'catalog',
-    name: 'Fiszki edukacyjne',
+    heading: ['Fiszki', 'edukacyjne'],
     status: 'Nauka · zakończony',
     period: 'marzec – czerwiec 2026',
     stack: 'Astro / TypeScript / Discord API',
@@ -103,7 +107,7 @@ export const projects = [
   {
     slug: 'lens-system',
     placement: 'catalog',
-    name: 'LENS System',
+    heading: ['LENS', 'System'],
     status: 'Medycyna · w rozwoju',
     period: 'od czerwca 2026',
     stack: 'Prototyp / Formularz wizyty / UX',
@@ -112,6 +116,14 @@ export const projects = [
     result: 'LENS Scribe to osobny moduł dyktowania, przygotowany z myślą o późniejszej integracji.',
   },
 ] as const;
+export const projects = records.map((project) => ({
+  ...project,
+  name: project.heading.join('joined' in project ? '' : ' '),
+}));
+export const slides = projects
+  .filter((project) => project.placement === 'hero')
+  .map(({ name, status, slug, layer, blurb }) => ({ name, status, slug, layer, blurb }));
+export type Slide = (typeof slides)[number];
 export type ProjectSlug = (typeof projects)[number]['slug'];
 export function projectInfo(slug: ProjectSlug) {
   const index = projects.findIndex((p) => p.slug === slug);

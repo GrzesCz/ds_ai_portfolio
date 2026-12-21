@@ -1,12 +1,15 @@
 ---
+import { url } from '../lib/links';
+const dimensions = { flyer: [1360, 520], scribe: [1360, 865], timesheet: [1690, 800] } as const;
 interface Props {
-  src: string;
+  src: keyof typeof dimensions;
   caption: string;
   title: string;
   text: string;
 }
 const { src, caption, title, text } = Astro.props;
-const image = '/ds_ai_portfolio/screens/' + src + '.png';
+const image = url('screens/' + src + '.png');
+const [width, height] = dimensions[src];
 ---
 
 <section class="case-section evidence">
@@ -17,7 +20,7 @@ const image = '/ds_ai_portfolio/screens/' + src + '.png';
   </div>
   <figure>
     <a href={image} aria-label={'Powiększ widok. ' + caption}
-      ><img src={image} alt={caption} loading="lazy" /></a
+      ><img width={width} height={height} src={image} alt={caption} loading="lazy" /></a
     ><figcaption>{caption} <a href={image}>Powiększ →</a></figcaption>
   </figure>
 </section>

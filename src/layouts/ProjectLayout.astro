@@ -1,12 +1,14 @@
 ---
+import { url, projectURL } from '../lib/links';
 import { projectInfo, type ProjectSlug } from '../data/projects';
 import BaseLayout from './BaseLayout.astro';
 import '../styles/project.css';
 
 interface Props {
   slug: ProjectSlug;
-  first: string;
-  last: string;
+  inDevelopment?: boolean;
+  demoHint?: string;
+  brochure?: string;
 
   lead: string;
   problem: string;
@@ -21,8 +23,9 @@ interface Props {
 }
 const {
   slug,
-  first,
-  last,
+  inDevelopment = false,
+  demoHint,
+  brochure,
 
   lead,
   problem,
@@ -35,42 +38,47 @@ const {
   completedItems,
   plannedItems,
 } = Astro.props;
-const { name: title, next, status, period, anchor } = projectInfo(slug);
-const lab = slug === 'lens-system';
-const demo = slug === 'ewidencja-pracownikow';
+const {
+  name: title,
+  heading: [first, last],
+  next,
+  status,
+  period,
+  anchor,
+} = projectInfo(slug);
 const story = [
   ['Problem', problem],
   ['Rozwiązanie', solution],
-  [lab ? 'Etap prac' : 'Rezultat', outcome],
+  [inDevelopment ? 'Etap prac' : 'Rezultat', outcome],
 ];
 ---
 
 <BaseLayout title={title + ' | Grzegorz Czopiński'} description={lead}>
   <section class="case-intro">
     <div class="case-heading">
-      <a href={`/ds_ai_portfolio/#${anchor}`} class="back">← Wróć do projektów</a>
+      <a href={url('#' + anchor)} class="back">← Wróć do projektów</a>
       <div class="meta">{status}</div>
       <h1 aria-label={title}>{first} <i>{last}<span>.</span></i></h1>
       <p>{lead}</p><p class="period">{period}</p>
       <div class="row">
         {
-          completedItems && (
-            <a class="cta" href="/ds_ai_portfolio/projects/flyer-engine/prospekt/">
+          brochure && (
+            <a class="cta" href={brochure}>
               Zobacz prospekt →
             </a>
           )
         }
-        <a href="#opis" class:list={[{ cta: !completedItems }]}>O projekcie ↓</a>
+        <a href="#opis" class:list={[{ cta: !brochure }]}>O projekcie ↓</a>
       </div>
     </div>
     <div class="work case-art">
       <slot />
-      {demo && <p class="demo-hint">Naciśnij klawisz „Urlop” i sprawdź sumę godzin w tygodniu.</p>}
+      {demoHint && <p class="demo-hint">{demoHint}</p>}
     </div>
   </section>
   <section class="case-section" id="opis">
     <div class="meta">01 / Projekt</div>
-    <h2>{lab ? 'Nad czym' : 'Jak to'} <i>{lab ? 'pracuję.' : 'działa.'}</i></h2>
+    <h2>{inDevelopment ? 'Nad czym' : 'Jak to'} <i>{inDevelopment ? 'pracuję.' : 'działa.'}</i></h2>
     <div class="story">
       {
         story.map(([heading, text]) => (
@@ -139,7 +147,7 @@ const story = [
     </div>
   </section>
   <section class="case-section case-next">
-    <a href={'/ds_ai_portfolio/projects/' + next.slug + '/'}>
+    <a href={projectURL(next.slug)}>
       <small>Następny projekt</small>
       <span>{next.name} →</span>
     </a>

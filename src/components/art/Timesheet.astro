@@ -249,24 +249,23 @@
     title="Zamień urlop na 8 godzin pracy"></button>
   <span class="status20" aria-live="polite" aria-atomic="true"></span>
 </figure>
-<script is:inline>
-  (() => {
-    const panel = document.getElementById('kadry');
-    const key = panel.querySelector('.key20');
-    const desc = panel.querySelector('#grafik20Desc');
+<script>
+    const panel = document.getElementById('kadry')!;
+    const key = panel.querySelector<HTMLButtonElement>('.key20')!;
+    const desc = panel.querySelector('#grafik20Desc')!;
     const initial = desc.textContent;
     const title = key.title;
     key.addEventListener('click', () => {
       const working = panel.classList.toggle('scheduled20');
       key.setAttribute('aria-pressed', String(!working));
       key.title = working ? 'Zamień 8 godzin pracy na urlop' : title;
-      panel.querySelector('#total20').textContent = working ? '40 h' : '32 h';
+      panel.querySelector('#total20')!.textContent = working ? '40 h' : '32 h';
       desc.textContent = working
         ? 'Od 14 do 18 grudnia A. Nowak pracuje pięć dni po osiem godzin, razem 40 godzin.'
         : initial;
-      panel.querySelector('.status20').textContent = working
+      panel.querySelector('.status20')!.textContent = working
         ? 'W środę 8 godzin pracy. Łącznie 40 godzin w tygodniu.'
         : 'W środę urlop. Łącznie 32 godziny pracy w tygodniu.';
     });
-  })();
+
 </script>

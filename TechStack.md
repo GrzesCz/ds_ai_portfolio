@@ -1,5 +1,7 @@
 # Dokumentacja Stosu Technologicznego (TechStack)
 
+> Dokument archiwalny z etapu planowania. Aktualną strukturę projektu i instrukcje opisuje [README](README.md).
+
 Projekt: Portfolio Grzegorza Czopińskiego (Data Scientist & AI Engineer)
 
 Ten dokument szczegółowo opisuje stos technologiczny, biblioteki i narzędzia wykorzystywane w projekcie, wraz z ich przeznaczeniem i wersjami.
